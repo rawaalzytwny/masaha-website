@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة إنجازاتي | مساحة</title>
+  <link rel="stylesheet" href="style.css?v=20261123c" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+      <a href="about.html" data-en="About Us" data-ar="عن مساحة">عن مساحة</a>
+      <a href="workshops.html" data-en="Workshops" data-ar="الورشات والفعاليات">الورشات والفعاليات</a>
+      <a href="paths.html" data-en="Learning Paths" data-ar="المسارات التعليمية">المسارات التعليمية</a>
+      <a href="discover.html" data-en="Discover" data-ar="اكتشفي مساحتك">اكتشفي مساحتك</a>
+      <a href="opportunities.html" data-en="Opportunities" data-ar="الفرص">الفرص</a>
+      <a href="members.html" data-en="Community" data-ar="مجتمع مساحة">مجتمع مساحة</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصلي معنا">تواصلي معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-btn" id="langBtn">EN</button>
+      <a href="#" id="authBtn" class="btn btn-solid btn-sm" data-en="Log out" data-ar="خروج">خروج</a>
+    </div>
+  </header>
+
+  <section style="padding: 50px 6%; max-width: 900px; margin: 0 auto;">
+
+    <div id="needLogin" class="quiz-box" style="display: none; text-align: center;">
+      <h2 class="quiz-question" data-en="Log in to see your dashboard" data-ar="سجلي دخولك لتشوفي لوحتك">سجلي دخولك لتشوفي لوحتك</h2>
+      <a href="login.html" class="btn btn-solid" style="margin-top: 16px;" data-en="Login" data-ar="دخول">دخول</a>
+    </div>
+
+    <div id="dash" style="display: none;">
+
+      <div class="quiz-box" style="text-align: center;">
+        <img id="photo" src="" alt="" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; background: #efe4df; display: none; margin: 0 auto 12px;" />
+        <h2 class="quiz-question" id="welcome"></h2>
+        <p class="quiz-hint" id="discoverSummary"></p>
+      </div>
+
+      <div class="quiz-box" style="margin-top: 24px;">
+        <h3 style="color: var(--plum); margin-bottom: 12px;" data-en="My progress" data-ar="تقدمي">تقدمي</h3>
+        <div class="bar" style="margin-bottom: 8px;"><div class="bar-fill" id="progressBar"></div></div>
+        <p class="quiz-hint" id="progressText"></p>
+      </div>
+
+      <div class="quiz-box" style="margin-top: 24px;">
+        <h3 style="color: var(--plum); margin-bottom: 12px;" data-en="My achievements" data-ar="إنجازاتي">إنجازاتي</h3>
+        <div id="achList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+      </div>
+
+      <div class="quiz-box" style="margin-top: 24px;">
+        <h3 style="color: var(--plum); margin-bottom: 12px;" data-en="Suggested activities for you" data-ar="أنشطة مقترحة لكِ">أنشطة مقترحة لكِ</h3>
+        <ul id="suggestions" style="padding-right: 20px; line-height: 2;"></ul>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+      <p data-en="Together, we make a more beautiful impact." data-ar="معاً.. نصنع أثراً أجمل">معاً.. نصنع أثراً أجمل</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Quick Links" data-ar="روابط سريعة">روابط سريعة</h4>
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+      <a href="about.html" data-en="About Us" data-ar="عن مساحة">عن مساحة</a>
+      <a href="workshops.html" data-en="Workshops" data-ar="الورشات والفعاليات">الورشات والفعاليات</a>
+      <a href="opportunities.html" data-en="Opportunities" data-ar="الفرص">الفرص</a>
+      <a href="paths.html" data-en="Learning Paths" data-ar="المسارات التعليمية">المسارات التعليمية</a>
+      <a href="discover.html" data-en="Discover" data-ar="اكتشفي مساحتك">اكتشفي مساحتك</a>
+      <a href="members.html" data-en="Community" data-ar="مجتمع مساحة">مجتمع مساحة</a>
+      <a href="learning.html" data-en="Learning Space" data-ar="مساحة التعلم">مساحة التعلم</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصلي معنا">تواصلي معنا</a>
+    </div>
+        <div class="footer-col">
+      <h4 data-en="Contact Us" data-ar="تواصلي معنا">تواصلي معنا</h4>
+      <div class="socials">
+        <a href="https://www.instagram.com/masaha.2/" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a href="https://wa.me/962776372035" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+      </div>
+      <p style="font-size: 13px; opacity: .85; margin-top: 10px;">@masaha.2</p>
+      <p style="font-size: 13px; opacity: .85;">٠٧٧٦٣٧٢٠٣٥</p>
+      <p style="font-size: 13px; opacity: .85; margin-top: 6px;" data-en="Founded by: Rawah Al-Zaitoni" data-ar="تأسست بواسطة: روعة الزيتوني">تأسست بواسطة: روعة الزيتوني</p>
+    </div>
+    <div class="copyright">© 2026 مساحة. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3FEwAX1YjEjk0jMOl9qMzYrODhsl9euE",
+      authDomain: "masaha-90af5.firebaseapp.com",
+      projectId: "masaha-90af5",
+      appId: "1:613896033421:web:28e784f607b435d9337ec4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+
+    const isEn = () => localStorage.getItem("masaha-lang") === "en";
+
+    const ACHIEVEMENTS = [
+      {
+        name: { ar: "أكملتِ اكتشاف مساحتك", en: "You completed Discover Your Space" },
+        desc: { ar: "أنهيتِ الاختبار بكل مراحله الخمس", en: "You finished all five stages of the quiz" },
+        icon: "🌸",
+        check: (d) => !!(d.priv?.discovery?.completed)
+      },
+      {
+        name: { ar: "أضفتِ صورتكِ", en: "You added your photo" },
+        desc: { ar: "رفعتِ صورة شخصية لملفكِ", en: "You uploaded a profile photo" },
+        icon: "📷",
+        check: (d) => !!d.pub?.photo
+      },
+      {
+        name: { ar: "أول إنجاز", en: "First achievement" },
+        desc: { ar: "سجلتِ أول إنجاز في ملفكِ", en: "You recorded your first achievement" },
+        icon: "✦",
+        check: (d) => (d.pub?.achievements || []).length >= 1
+      },
+      {
+        name: { ar: "ثلاث إنجازات", en: "Three achievements" },
+        desc: { ar: "سجلتِ ثلاثة إنجازات على الأقل", en: "You recorded at least three achievements" },
+        icon: "🏅",
+        check: (d) => (d.pub?.achievements || []).length >= 3
+      },
+      {
+        name: { ar: "بدأتِ خريطة تقدمكِ", en: "You started your roadmap" },
+        desc: { ar: "عندكِ خطوة واحدة على الأقل في خريطة التقدم", en: "You have at least one step in your roadmap" },
+        icon: "🗺️",
+        check: (d) => (d.priv?.roadmap || []).length >= 1
+      },
+      {
+        name: { ar: "أول درس", en: "First lesson" },
+        desc: { ar: "أكملتِ أول درس في أي مسار تعليمي", en: "You completed your first lesson in a learning path" },
+        icon: "🎓",
+        check: (d) => Object.values(d.priv?.paths || {}).some((p) => (p.done || []).length >= 1)
+      }
+    ];
+
+    const SUGGEST = {
+      tech: { ar: "ابني صفحة تعريفية بسيطة عن نفسكِ", en: "Build a simple profile page about yourself" },
+      design: { ar: "صممي شعاراً بسيطاً لفكرة تحبينها", en: "Design a simple logo for an idea you love" },
+      writing: { ar: "اكتبي قصة قصيرة من حوالي ٢٠٠ كلمة", en: "Write a short story of about 200 words" },
+      speaking: { ar: "سجلي فيديو ٦٠ ثانية تعرّفين فيه بنفسكِ", en: "Record a 60-second video introducing yourself" },
+      volunteer: { ar: "شاركي في مبادرة تطوعية صغيرة", en: "Join a small volunteering initiative" },
+      business: { ar: "اكتبي فكرة مشروع في صفحة واحدة", en: "Write a project idea on one page" }
+    };
+
+    function render(pub, priv) {
+      const d = { pub, priv };
+      const interests = priv?.discovery?.answers?.interests || [];
+      const en = isEn();
+
+      $("welcome").textContent = en
+        ? `Welcome, ${pub?.name || ""}`
+        : "أهلاً، " + (pub?.name || "");
+
+      $("discoverSummary").textContent = interests.length
+        ? (en ? `You chose ${interests.length} interest areas` : `اخترتِ ${interests.length} مجال من اهتماماتكِ`)
+        : (en ? "You haven't completed the Discover quiz yet" : "ما أكملتِ اختبار اكتشفي مساحتك بعد");
+
+      if (pub?.photo) {
+        $("photo").src = pub.photo;
+        $("photo").style.display = "block";
+      }
+
+      const list = $("achList");
+      list.innerHTML = "";
+      let done = 0;
+      ACHIEVEMENTS.forEach((a) => {
+        const ok = a.check(d);
+        if (ok) done++;
+        const row = document.createElement("div");
+        row.style.cssText = `display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: ${ok ? "#6b2140" : "#fff"}; color: ${ok ? "#fff" : "var(--text)"}; border: 1px solid #e3d5dc; opacity: ${ok ? 1 : 0.6};`;
+        row.innerHTML = `<span style="font-size: 24px;">${a.icon}</span>
+          <div><strong>${a.name[en ? "en" : "ar"]}</strong><div style="font-size: 14px;">${a.desc[en ? "en" : "ar"]}</div></div>
+          <span style="margin-right: auto;">${ok ? (en ? "✔ Done" : "✔ مكتمل") : (en ? "Not yet" : "لم يكتمل بعد")}</span>`;
+        list.appendChild(row);
+      });
+
+      const pct = Math.round((done / ACHIEVEMENTS.length) * 100);
+      $("progressBar").style.width = pct + "%";
+      $("progressText").textContent = en
+        ? `You completed ${done} of ${ACHIEVEMENTS.length} achievements (${pct}%)`
+        : `أكملتِ ${done} من ${ACHIEVEMENTS.length} إنجازات (${pct}%)`;
+
+      const ul = $("suggestions");
+      ul.innerHTML = "";
+      const picked = interests.map((k) => SUGGEST[k]).filter(Boolean);
+      if (!picked.length) {
+        const li = document.createElement("li");
+        li.textContent = en
+          ? "Complete the Discover quiz to get activity suggestions"
+          : "أكملي اختبار اكتشفي مساحتك عشان نقترح لكِ أنشطة";
+        ul.appendChild(li);
+      } else {
+        picked.forEach((t) => {
+          const li = document.createElement("li");
+          li.textContent = t[en ? "en" : "ar"];
+          ul.appendChild(li);
+        });
+      }
+    }
+
+    $("authBtn").addEventListener("click", async (e) => {
+      e.preventDefault();
+      await signOut(auth);
+      location.href = "index.html";
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        $("needLogin").style.display = "block";
+        $("authBtn").href = "login.html";
+        $("authBtn").textContent = isEn() ? "Login / Sign up" : "دخول / إنشاء حساب";
+        return;
+      }
+      $("dash").style.display = "block";
+      const pubSnap = await getDoc(doc(db, "profiles", user.uid));
+      const privSnap = await getDoc(doc(db, "private_profiles", user.uid));
+      render(pubSnap.exists() ? pubSnap.data() : {}, privSnap.exists() ? privSnap.data() : {});
+    });
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      localStorage.setItem("masaha-lang", isEn() ? "ar" : "en");
+      location.reload();
+    });
+  </script>
+  <script src="lang.js"></script>
+</body>
+</html>

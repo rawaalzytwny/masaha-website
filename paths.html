@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المسارات التعليمية | مساحة</title>
+  <link rel="stylesheet" href="style.css?v=20261123c" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+      <a href="about.html" data-en="About Us" data-ar="عن مساحة">عن مساحة</a>
+      <a href="workshops.html" data-en="Workshops" data-ar="الورشات والفعاليات">الورشات والفعاليات</a>
+      <a href="paths.html" class="active" data-en="Learning Paths" data-ar="المسارات التعليمية">المسارات التعليمية</a>
+      <a href="discover.html" data-en="Discover" data-ar="اكتشفي مساحتك">اكتشفي مساحتك</a>
+      <a href="opportunities.html" data-en="Opportunities" data-ar="الفرص">الفرص</a>
+      <a href="members.html" data-en="Community" data-ar="مجتمع مساحة">مجتمع مساحة</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصلي معنا">تواصلي معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-btn" id="langBtn">EN</button>
+      <a href="login.html" id="authBtn" class="btn btn-solid btn-sm" data-en="Login / Sign up" data-ar="دخول / إنشاء حساب">دخول / إنشاء حساب</a>
+    </div>
+  </header>
+
+  <section class="hero" style="grid-template-columns: 1fr; text-align: center;">
+    <div class="hero-text">
+      <p class="eyebrow" data-en="LEARNING PATHS" data-ar="LEARNING PATHS">LEARNING PATHS</p>
+      <h1>
+        <span data-en="Learning" data-ar="المسارات">المسارات</span>
+        <span class="accent" data-en="Paths" data-ar="التعليمية">التعليمية</span>
+      </h1>
+      <p data-en="Choose a path and start its lessons step by step." data-ar="اختاري مساراً، وابدئي بدروسه خطوة بخطوة.">اختاري مساراً، وابدئي بدروسه خطوة بخطوة.</p>
+    </div>
+  </section>
+
+  <section style="padding: 40px 6%; max-width: 1000px; margin: 0 auto;">
+
+    <div id="needLogin" class="quiz-box" style="display: none; text-align: center;">
+      <h2 class="quiz-question" data-en="Log in to follow your paths" data-ar="سجلي دخولك عشان تتابعي مساراتك">سجلي دخولك عشان تتابعي مساراتك</h2>
+      <a href="login.html" class="btn btn-solid" style="margin-top: 16px;" data-en="Login" data-ar="دخول">دخول</a>
+    </div>
+
+    <div id="pathsGrid" class="cards" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));"></div>
+
+    <div id="pathDetail" class="quiz-box" style="display: none; margin-top: 30px;">
+      <button id="closeDetail" class="btn btn-outline btn-sm" style="float: left;">إغلاق / Close</button>
+      <h2 id="dTitle" class="quiz-question" style="color: var(--plum);"></h2>
+      <p id="dMeta" class="quiz-hint"></p>
+      <p id="dDesc" style="margin: 12px 0; line-height: 2;"></p>
+      <div style="margin: 16px 0;">
+        <div class="bar"><div class="bar-fill" id="dBar"></div></div>
+        <p id="dProgress" class="quiz-hint"></p>
+      </div>
+      <button id="startBtn" class="btn btn-solid btn-sm">ابدئي المسار</button>
+      <h3 style="color: var(--plum); margin: 24px 0 12px;">الدروس</h3>
+      <div id="lessons" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+      <p data-en="Together, we make a more beautiful impact." data-ar="معاً.. نصنع أثراً أجمل">معاً.. نصنع أثراً أجمل</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Quick Links" data-ar="روابط سريعة">روابط سريعة</h4>
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+      <a href="about.html" data-en="About Us" data-ar="عن مساحة">عن مساحة</a>
+      <a href="workshops.html" data-en="Workshops" data-ar="الورشات والفعاليات">الورشات والفعاليات</a>
+      <a href="opportunities.html" data-en="Opportunities" data-ar="الفرص">الفرص</a>
+      <a href="paths.html" data-en="Learning Paths" data-ar="المسارات التعليمية">المسارات التعليمية</a>
+      <a href="discover.html" data-en="Discover" data-ar="اكتشفي مساحتك">اكتشفي مساحتك</a>
+      <a href="members.html" data-en="Community" data-ar="مجتمع مساحة">مجتمع مساحة</a>
+      <a href="learning.html" data-en="Learning Space" data-ar="مساحة التعلم">مساحة التعلم</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصلي معنا">تواصلي معنا</a>
+    </div>
+        <div class="footer-col">
+      <h4 data-en="Contact Us" data-ar="تواصلي معنا">تواصلي معنا</h4>
+      <div class="socials">
+        <a href="https://www.instagram.com/masaha.2/" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a href="https://wa.me/962776372035" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+      </div>
+      <p style="font-size: 13px; opacity: .85; margin-top: 10px;">@masaha.2</p>
+      <p style="font-size: 13px; opacity: .85;">٠٧٧٦٣٧٢٠٣٥</p>
+      <p style="font-size: 13px; opacity: .85; margin-top: 6px;" data-en="Founded by: Rawah Al-Zaitoni" data-ar="تأسست بواسطة: روعة الزيتوني">تأسست بواسطة: روعة الزيتوني</p>
+    </div>
+    <div class="copyright">© 2026 مساحة. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3FEwAX1YjEjk0jMOl9qMzYrODhsl9euE",
+      authDomain: "masaha-90af5.firebaseapp.com",
+      projectId: "masaha-90af5",
+      appId: "1:613896033421:web:28e784f607b435d9337ec4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+
+    // المسارات: الحقول العربية والإنجليزية
+    const PATHS = [
+      {
+        id: "python",
+        title: { ar: "Python للمبتدئات", en: "Python for Beginners" },
+        category: { ar: "التقنية", en: "Technology" },
+        level: { ar: "مبتدئة", en: "Beginner" },
+        duration: { ar: "٤ أسابيع", en: "4 weeks" },
+        description: {
+          ar: "تعلمي أساسيات البرمجة بلغة Python، من المتغيرات والشروط إلى كتابة برامج صغيرة.",
+          en: "Learn the basics of programming with Python, from variables and conditions to writing small programs."
+        },
+        lessons: [
+          { ar: "ما هي البرمجة وما هي Python", en: "What programming is and what Python is" },
+          { ar: "المتغيرات وأنواع البيانات", en: "Variables and data types" },
+          { ar: "الشروط والقرارات", en: "Conditions and decisions" },
+          { ar: "الحلقات التكرارية", en: "Loops" },
+          { ar: "الدوال", en: "Functions" },
+          { ar: "مشروع صغير: حاسبة بسيطة", en: "Small project: a simple calculator" }
+        ],
+        resource: "freeCodeCamp"
+      },
+      {
+        id: "html-css",
+        title: { ar: "HTML و CSS: بناء صفحة ويب", en: "HTML & CSS: Building a Web Page" },
+        category: { ar: "التقنية", en: "Technology" },
+        level: { ar: "مبتدئة", en: "Beginner" },
+        duration: { ar: "٣ أسابيع", en: "3 weeks" },
+        description: {
+          ar: "ابني صفحة ويب من الصفر، وتعلمي كيف تنسقين الألوان والتخطيط.",
+          en: "Build a web page from scratch, and learn how to style colors and layout."
+        },
+        lessons: [
+          { ar: "هيكل صفحة HTML", en: "HTML page structure" },
+          { ar: "النصوص والروابط والصور", en: "Text, links and images" },
+          { ar: "الألوان والخطوط في CSS", en: "Colors and fonts in CSS" },
+          { ar: "التخطيط بـ Flexbox", en: "Layout with Flexbox" },
+          { ar: "مشروع صغير: صفحة تعريفية عنكِ", en: "Small project: a profile page about you" }
+        ],
+        resource: "MDN Web Docs"
+      },
+      {
+        id: "graphic-design",
+        title: { ar: "التصميم الجرافيكي الأساسي", en: "Basic Graphic Design" },
+        category: { ar: "الإبداع", en: "Creativity" },
+        level: { ar: "مبتدئة", en: "Beginner" },
+        duration: { ar: "٣ أسابيع", en: "3 weeks" },
+        description: {
+          ar: "تعلمي مبادئ التصميم: الألوان، الخطوط، والتوازن، وصممي منشورات وشعارات بسيطة.",
+          en: "Learn design principles: colors, fonts and balance, and design simple posts and logos."
+        },
+        lessons: [
+          { ar: "مبادئ التصميم", en: "Design principles" },
+          { ar: "اختيار الألوان والخطوط", en: "Choosing colors and fonts" },
+          { ar: "تصميم منشور لوسائل التواصل", en: "Designing a social media post" },
+          { ar: "تصميم شعار بسيط", en: "Designing a simple logo" },
+          { ar: "مشروع صغير: هوية بصرية لفكرة تحبينها", en: "Small project: a visual identity for an idea you love" }
+        ],
+        resource: "Canva"
+      },
+      {
+        id: "communication",
+        title: { ar: "مهارات التواصل والإلقاء", en: "Communication & Presentation Skills" },
+        category: { ar: "التطوير الشخصي", en: "Personal Development" },
+        level: { ar: "مبتدئة", en: "Beginner" },
+        duration: { ar: "٣ أسابيع", en: "3 weeks" },
+        description: {
+          ar: "تعلمي كيف تعبرين عن أفكارك بوضوح، وكيف تلقين عرضاً أمام الناس بثقة.",
+          en: "Learn to express your ideas clearly, and how to present confidently in front of people."
+        },
+        lessons: [
+          { ar: "الاستماع الفعّال", en: "Active listening" },
+          { ar: "تنظيم الفكرة قبل الكلام", en: "Organizing your idea before speaking" },
+          { ar: "التحدث أمام مجموعة", en: "Speaking in front of a group" },
+          { ar: "التعامل مع الخوف من الكلام أمام الناس", en: "Dealing with the fear of speaking in public" },
+          { ar: "مشروع صغير: عرض دقيقتين", en: "Small project: a two-minute presentation" }
+        ],
+        resource: "Khan Academy"
+      },
+      {
+        id: "small-business",
+        title: { ar: "بدء مشروع صغير", en: "Starting a Small Project" },
+        category: { ar: "ريادة الأعمال", en: "Entrepreneurship" },
+        level: { ar: "مبتدئة", en: "Beginner" },
+        duration: { ar: "٤ أسابيع", en: "4 weeks" },
+        description: {
+          ar: "من فكرة إلى خطة بسيطة: دراسة السوق، والتكلفة، وأول عميلة.",
+          en: "From an idea to a simple plan: market study, costs, and your first customer."
+        },
+        lessons: [
+          { ar: "تحديد الفكرة وقيمتها", en: "Defining the idea and its value" },
+          { ar: "دراسة السوق", en: "Studying the market" },
+          { ar: "حساب التكلفة والسعر", en: "Calculating cost and price" },
+          { ar: "خطة عمل من صفحة واحدة", en: "A one-page business plan" },
+          { ar: "مشروع صغير: تجربة بيع أولى", en: "Small project: a first sales trial" }
+        ],
+        resource: "Microsoft Learn"
+      },
+      {
+        id: "time-management",
+        title: { ar: "إدارة الوقت", en: "Time Management" },
+        category: { ar: "التطوير الشخصي", en: "Personal Development" },
+        level: { ar: "مبتدئة", en: "Beginner" },
+        duration: { ar: "٢ أسابيع", en: "2 weeks" },
+        description: {
+          ar: "خططي أسبوعك، وقللي التشتت، ونظمي وقت التعلم بين الدراسة والعمل والبيت.",
+          en: "Plan your week, reduce distractions, and organize your learning time between study, work and home."
+        },
+        lessons: [
+          { ar: "تحديد الأولويات", en: "Setting priorities" },
+          { ar: "تقسيم الأسبوع", en: "Dividing the week" },
+          { ar: "التغلب على التسويف", en: "Overcoming procrastination" },
+          { ar: "مراجعة أسبوعية", en: "Weekly review" }
+        ],
+        resource: "Khan Academy"
+      }
+    ];
+
+    const T = {
+      ar: {
+        startedPct: (pct) => `تقدمك: ${pct}%`,
+        notStarted: "لم تبدئي بعد",
+        weeks: "المدة", lessonsWord: "دروس", level: "المستوى", source: "المصدر المقترح",
+        progressLine: (done, total, pct) => `أكملتِ ${done} من ${total} دروس (${pct}%)`,
+        startHint: "ابدئي المسار عشان تبدأ متابعة تقدمك",
+        done: "✔ منجز", notDone: "غير منجز",
+        startBtn: "ابدئي المسار", close: "إغلاق"
+      },
+      en: {
+        startedPct: (pct) => `Your progress: ${pct}%`,
+        notStarted: "Not started yet",
+        weeks: "Duration", lessonsWord: "lessons", level: "Level", source: "Suggested source",
+        progressLine: (done, total, pct) => `You completed ${done} of ${total} lessons (${pct}%)`,
+        startHint: "Start the path to track your progress",
+        done: "✔ Done", notDone: "Not done",
+        startBtn: "Start the path", close: "Close"
+      }
+    };
+
+    let lang = localStorage.getItem("masaha-lang") === "en" ? "en" : "ar";
+    let uid = null;
+    let progress = {};
+    let openId = null;
+
+    function pathProgress(p) {
+      const pr = progress[p.id] || {};
+      const done = pr.done || [];
+      const pct = Math.round((done.length / p.lessons.length) * 100);
+      return { started: !!pr.started, done, pct };
+    }
+
+    function renderGrid() {
+      const grid = $("pathsGrid");
+      grid.innerHTML = "";
+      PATHS.forEach((p) => {
+        const pr = pathProgress(p);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.cursor = "pointer";
+        card.innerHTML = `
+          <span style="font-size: 13px; color: var(--muted);">${p[lang === "en" ? "category" : "category"][lang]} · ${p.level[lang]}</span>
+          <h3 style="color: var(--plum);">${p.title[lang]}</h3>
+          <p>${p.description[lang]}</p>
+          <span style="font-size: 13px; color: var(--muted);">${T[lang].weeks}: ${p.duration[lang]} · ${p.lessons.length} ${T[lang].lessonsWord}</span>
+          <span style="font-size: 13px; color: var(--plum); font-weight: 700;">${pr.started ? T[lang].startedPct(pr.pct) : T[lang].notStarted}</span>
+        `;
+        card.addEventListener("click", () => openPath(p.id));
+        grid.appendChild(card);
+      });
+    }
+
+    function openPath(id) {
+      openId = id;
+      const p = PATHS.find((x) => x.id === id);
+      const pr = pathProgress(p);
+
+      $("pathDetail").style.display = "block";
+      $("dTitle").textContent = p.title[lang];
+      $("dMeta").textContent = `${p.category[lang]} · ${T[lang].level}: ${p.level[lang]} · ${T[lang].weeks}: ${p.duration[lang]} · ${T[lang].source}: ${p.resource}`;
+      $("dDesc").textContent = p.description[lang];
+      $("dBar").style.width = pr.pct + "%";
+      $("dProgress").textContent = pr.started
+        ? T[lang].progressLine(pr.done.length, p.lessons.length, pr.pct)
+        : T[lang].startHint;
+
+      $("startBtn").style.display = pr.started ? "none" : "inline-block";
+      $("startBtn").textContent = T[lang].startBtn;
+      $("closeDetail").textContent = T[lang].close;
+
+      const wrap = $("lessons");
+      wrap.innerHTML = "";
+      p.lessons.forEach((lesson, i) => {
+        const isDone = pr.done.includes(i);
+        const row = document.createElement("button");
+        row.className = "option";
+        row.style.cssText = `display: flex; justify-content: space-between; align-items: center; background: ${isDone ? "#6b2140" : "#fff"}; color: ${isDone ? "#fff" : "var(--text)"};`;
+        row.innerHTML = `<span>${i + 1}. ${lesson[lang]}</span><span>${isDone ? T[lang].done : T[lang].notDone}</span>`;
+        row.addEventListener("click", () => toggleLesson(p.id, i));
+        wrap.appendChild(row);
+      });
+
+      $("pathDetail").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function saveProgress(id, data) {
+      progress[id] = { ...(progress[id] || {}), ...data };
+      await setDoc(doc(db, "private_profiles", uid), {
+        paths: { [id]: progress[id] }
+      }, { merge: true });
+    }
+
+    async function startPath(id) {
+      await saveProgress(id, { started: true, done: progress[id]?.done || [] });
+      renderGrid();
+      openPath(id);
+    }
+
+    async function toggleLesson(id, index) {
+      const pr = progress[id] || {};
+      if (!pr.started) return;
+      const done = pr.done || [];
+      const next = done.includes(index) ? done.filter((x) => x !== index) : [...done, index];
+      await saveProgress(id, { done: next });
+      renderGrid();
+      openPath(id);
+    }
+
+    $("startBtn").addEventListener("click", () => {
+      if (openId) startPath(openId);
+    });
+
+    $("closeDetail").addEventListener("click", () => {
+      $("pathDetail").style.display = "none";
+      openId = null;
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      const btn = $("authBtn");
+      if (user) {
+        btn.textContent = lang === "en" ? "Log out" : "خروج";
+        btn.href = "#";
+        btn.onclick = async (e) => {
+          e.preventDefault();
+          await signOut(auth);
+          location.reload();
+        };
+      } else {
+        btn.textContent = lang === "en" ? "Login / Sign up" : "دخول / إنشاء حساب";
+        btn.href = "login.html";
+        btn.onclick = null;
+      }
+
+      if (!user) {
+        $("needLogin").style.display = "block";
+        $("pathsGrid").style.display = "none";
+        return;
+      }
+      uid = user.uid;
+      const snap = await getDoc(doc(db, "private_profiles", uid));
+      progress = snap.exists() ? (snap.data().paths || {}) : {};
+      renderGrid();
+    });
+
+    // تغيير اللغة: نعيد رسم الصفحة باللغة الجديدة
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("masaha-lang", lang);
+      location.reload();
+    });
+  </script>
+  <script src="lang.js"></script>
+</body>
+</html>

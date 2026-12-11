@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<title>لوحة الشهادات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<style>
+:root{--plum:#5e1f3a;--plum2:#4a1830;--rose:#c99aa8;--bg:#fbf5f2;--text:#3d2a33;--muted:#7a6670;--line:#ead9e0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal','Segoe UI',sans-serif}
+body{background:var(--bg);color:var(--text);padding:16px 10px}
+.wrap{max-width:1100px;margin:0 auto}
+.col{display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.title{font-size:1.05rem;font-weight:800;color:var(--plum);margin-bottom:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.bar h1{font-size:1.2rem;color:var(--plum)}
+.bar small{color:var(--muted);font-weight:600}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;overflow-x:auto}
+.tab{flex:1;min-width:120px;padding:10px;border:none;background:transparent;border-radius:8px;font-weight:800;color:var(--muted);cursor:pointer;font-size:.9rem}
+.tab.on{background:var(--plum);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--plum)}
+.stat span{font-size:.75rem;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.fld.full{grid-column:1/-1}
+label{display:block;font-size:.8rem;font-weight:700;color:#5b4a52;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;font-size:.9rem;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--plum)}
+textarea{min-height:130px;resize:vertical}
+.btn{background:var(--plum);color:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-size:.88rem}
+.btn:hover{background:var(--plum2)}
+.btn.sec{background:#fff;color:var(--plum);border:1.5px solid var(--plum)}
+.btn.sm{padding:6px 12px;font-size:.78rem}
+.btn.red{background:#b3261e}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.row>input,.row>select{flex:1;min-width:180px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pill{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--text)}
+.pill.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{background:#f6e9ee;color:var(--plum);padding:10px;text-align:right;font-size:.8rem}
+td{padding:10px;border-top:1px solid #f1e5ea;font-size:.82rem;vertical-align:middle}
+td.code{font-family:monospace;direction:ltr;text-align:right;color:var(--plum);font-weight:700}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;color:#fff;font-weight:700}
+.b-participant{background:#0369a1}.b-facilitator{background:#0f766e}.b-trainer{background:#1e3a8a}
+.b-active{background:#2e7d4f}.b-revoked{background:#b3261e}
+.acts{display:flex;gap:4px;flex-wrap:wrap}
+.hint{font-size:.8rem;color:var(--muted);margin-bottom:10px;line-height:1.8}
+.msg{color:#b3261e;font-weight:700;margin-top:8px;font-size:.85rem}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.85rem;display:none;max-width:90vw;z-index:50}
+.summary{background:#f6e9ee;border-radius:10px;padding:12px;margin-top:12px;font-weight:700;line-height:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="loginBox" class="card" style="max-width:420px;margin:60px auto;display:none">
+    <div class="title">دخول المشرفة</div>
+    <div class="col" style="gap:10px">
+      <input id="lEmail" type="email" placeholder="البريد الإلكتروني" dir="ltr" />
+      <input id="lPass" type="password" placeholder="كلمة السر" dir="ltr" />
+      <button id="lBtn" class="btn">دخول</button>
+    </div>
+    <p id="lMsg" class="msg"></p>
+  </div>
+
+  <div id="denied" class="card" style="max-width:420px;margin:60px auto;display:none;text-align:center">
+    <div class="title">هذي الصفحة غير متاحة لحسابك</div>
+    <button id="deniedOut" class="btn sec">تسجيل خروج</button>
+  </div>
+
+  <div id="app" class="col" style="display:none">
+
+    <div class="card bar">
+      <div><h1>لوحة شهادات مساحة</h1><small id="who"></small></div>
+      <button id="logout" class="btn sec sm">خروج</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-t="records">السجلات</button>
+      <button class="tab" data-t="single">شهادة فردية</button>
+      <button class="tab" data-t="bulk">استيراد جماعي</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stAll">0</b><span>إجمالي الشهادات</span></div>
+      <div class="stat"><b id="stTr">0</b><span>المدرّبات</span></div>
+      <div class="stat"><b id="stFa">0</b><span>الميسّرات</span></div>
+      <div class="stat"><b id="stPa">0</b><span>المشاركات</span></div>
+    </div>
+
+    <!-- السجلات -->
+    <div id="pane-records" class="card">
+      <div class="title">السجلات والفرز</div>
+      <div class="row" style="margin-top:0">
+        <input id="q" placeholder="ابحثي بالاسم أو الإيميل أو الرمز..." />
+        <select id="evSel"></select>
+      </div>
+      <div class="pills" id="rolePills"></div>
+      <div class="row">
+        <button id="sendAll" class="btn sm">إرسال الإيميلات للي ما انبعتلها</button>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>الرمز</th><th>المستفيدة</th><th>الدور</th><th>الفعالية</th><th>التاريخ</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- فردية -->
+    <div id="pane-single" class="card" style="display:none">
+      <div class="title">إصدار شهادة فردية</div>
+      <div class="grid">
+        <div class="fld"><label>الاسم (مثل ما يظهر بالشهادة)</label><input id="sName" /></div>
+        <div class="fld"><label>البريد الإلكتروني</label><input id="sEmail" type="email" dir="ltr" /></div>
+        <div class="fld"><label>الصفة والدور</label>
+          <select id="sRole"><option value="participant">مشاركة</option><option value="facilitator">ميسّرة</option><option value="trainer">مدرّبة</option></select>
+        </div>
+      </div>
+      <div class="grid" id="sDetails" style="margin-top:12px"></div>
+      <div class="row"><button id="sIssue" class="btn">إصدار الشهادة</button></div>
+    </div>
+
+    <!-- جماعي -->
+    <div id="pane-bulk" class="card" style="display:none">
+      <div class="title">الاستيراد الجماعي من فورم الحضور</div>
+      <p class="hint">انسخي الصفوف من جدول ردود الفورم (الاسم، الإيميل، رمز الحضور) والصقيها هون، أو ارفعي ملف CSV. اللي ما كتب رمز الحضور صح أو إيميله غلط بيروح لقائمة "تحتاج مراجعة" عشان تصلحيه.</p>
+      <div class="grid">
+        <div class="fld"><label>الصفة والدور لهالدفعة</label>
+          <select id="bRole"><option value="participant">مشاركات</option><option value="facilitator">ميسّرات</option><option value="trainer">مدرّبات</option></select>
+        </div>
+        <div class="fld"><label>رمز الحضور الصحيح (اتركيه فاضي لو ما فيه رمز)</label><input id="bCode" dir="ltr" placeholder="مثال: MASAHA26" /></div>
+      </div>
+      <div class="grid" id="bDetails" style="margin-top:12px"></div>
+      <div style="margin-top:12px"><label>لصق القائمة</label><textarea id="bText" placeholder="سارة أحمد, sara@gmail.com, MASAHA26"></textarea></div>
+      <div class="row"><input id="bFile" type="file" accept=".csv,.txt" /><button id="bAnalyze" class="btn sec">تحليل القائمة</button></div>
+      <div id="bResult"></div>
+    </div>
+
+  </div>
+</div>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, query, orderBy, doc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC3FEwAX1YjEjk0jMOl9qMzYrODhsl9euE",
+  authDomain: "masaha-90af5.firebaseapp.com",
+  projectId: "masaha-90af5",
+  appId: "1:613896033421:web:28e784f607b435d9337ec4"
+};
+
+/* ===== الإعدادات ===== */
+const ADMIN_EMAILS = ["rwhalzytwny@gmail.com"];          // لإضافة مشرفة ثانية: أضيفي إيميلها هون وبقواعد Firestore
+const CERT_BASE = "https://masaha-90af5.web.app/c.html?id=";
+const EMAILJS = { publicKey: "", serviceId: "", templateId: "" };   // نعبّيهم بالمرحلة 3
+
+const ROLES = {
+  participant: { label: "مشاركة", title: "شهادة مشاركة" },
+  facilitator: { label: "ميسّرة", title: "شهادة تيسير" },
+  trainer:     { label: "مدرّبة", title: "شهادة تدريب" }
+};
+const DETAIL_FIELDS = [
+  { id: "event", label: "عنوان الورشة / الفعالية", type: "text", full: true, ph: "مثال: مهارات القيادة" },
+  { id: "type",  label: "نوع الفعالية", type: "select", opts: ["ورشة تفاعلية", "تدريب مكثف", "ندوة", "مبادرة"] },
+  { id: "mode",  label: "طريقة الانعقاد", type: "select", opts: ["حضوري", "أونلاين"] },
+  { id: "start", label: "تاريخ البدء", type: "date" },
+  { id: "end",   label: "تاريخ الانتهاء", type: "date" },
+  { id: "hours", label: "عدد الساعات التدريبية", type: "number", ph: "4" },
+  { id: "time",  label: "التوقيت (من - إلى)", type: "text", ph: "من 10:00 ص إلى 2:00 م" },
+  { id: "coord", label: "منسقة البرنامج", type: "text", ph: "اسم المنسقة" }
+];
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = (id) => document.getElementById(id);
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const DATE_RE = /\d{1,4}[\/\-.]\d{1,2}[\/\-.]\d{1,4}/;
+
+let all = [];
+let roleFilter = "";
+let pending = { ok: [], bad: [], skipped: 0 };
+
+function say(t) {
+  const x = $("toast");
+  x.textContent = t;
+  x.style.display = "block";
+  clearTimeout(say.t);
+  say.t = setTimeout(() => (x.style.display = "none"), 4500);
+}
+async function run(fn) {
+  try { await fn(); } catch (e) { console.error(e); say("صار خطأ: " + (e.code || e.message)); }
+}
+
+/* ===== حقول التفاصيل ===== */
+function buildDetails(prefix, box) {
+  box.innerHTML = "";
+  DETAIL_FIELDS.forEach((f) => {
+    const w = document.createElement("div");
+    w.className = "fld" + (f.full ? " full" : "");
+    const l = document.createElement("label");
+    l.textContent = f.label;
+    let i;
+    if (f.type === "select") {
+      i = document.createElement("select");
+      f.opts.forEach((o) => { const op = document.createElement("option"); op.value = o; op.textContent = o; i.append(op); });
+    } else {
+      i = document.createElement("input");
+      i.type = f.type;
+      if (f.ph) i.placeholder = f.ph;
+    }
+    i.id = prefix + f.id;
+    w.append(l, i);
+    box.append(w);
+  });
+}
+const readDetails = (p) => { const d = {}; DETAIL_FIELDS.forEach((f) => (d[f.id] = $(p + f.id).value.trim())); return d; };
+function checkDetails(d) {
+  if (!d.event || !d.start) { say("اكتبي عنوان الفعالية وتاريخ البدء"); return false; }
+  return true;
+}
+buildDetails("s_", $("sDetails"));
+buildDetails("b_", $("bDetails"));
+
+/* ===== الأكواد والسجلات ===== */
+function genCode() {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const a = new Uint32Array(6);
+  crypto.getRandomValues(a);
+  let s = "";
+  a.forEach((n) => (s += A[n % A.length]));
+  return "MSH-" + new Date().getFullYear() + "-" + s;
+}
+function newRecord(d, name, email, role) {
+  return {
+    code: genCode(), name, email: email.toLowerCase(), role,
+    event: d.event, type: d.type, mode: d.mode,
+    start: d.start, end: d.end || d.start, hours: d.hours, time: d.time, coord: d.coord,
+    status: "active", issuedAt: new Date().toISOString(), emailSentAt: ""
+  };
+}
+const isDup = (email, event, role) =>
+  all.some((c) => c.email === email.toLowerCase() && c.event === event && c.role === role);
+
+async function saveRecords(list) {
+  for (let i = 0; i < list.length; i += 400) {
+    const b = writeBatch(db);
+    list.slice(i, i + 400).forEach((c) => b.set(doc(db, "certificates", c.code), c));
+    await b.commit();
+  }
+}
+async function load() {
+  const snap = await getDocs(query(collection(db, "certificates"), orderBy("issuedAt", "desc")));
+  all = [];
+  snap.forEach((d) => all.push(d.data()));
+  render();
+}
+
+/* ===== العرض ===== */
+const fmt = (d) => (d || "").replace(/-/g, "/");
+function filtered() {
+  const q = $("q").value.trim().toLowerCase();
+  const ev = $("evSel").value;
+  return all.filter((c) =>
+    (!roleFilter || c.role === roleFilter) &&
+    (!ev || c.event === ev) &&
+    (!q || [c.code, c.name, c.email, c.event].some((v) => (v || "").toLowerCase().includes(q)))
+  );
+}
+function render() {
+  const n = (r) => all.filter((c) => c.role === r).length;
+  $("stAll").textContent = all.length;
+  $("stTr").textContent = n("trainer");
+  $("stFa").textContent = n("facilitator");
+  $("stPa").textContent = n("participant");
+
+  const cur = $("evSel").value;
+  const evs = {};
+  all.forEach((c) => (evs[c.event] = (evs[c.event] || 0) + 1));
+  const sel = $("evSel");
+  sel.innerHTML = "";
+  const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "-- كل الفعاليات --"; sel.append(o0);
+  Object.keys(evs).sort().forEach((e) => { const o = document.createElement("option"); o.value = e; o.textContent = e + " (" + evs[e] + ")"; sel.append(o); });
+  sel.value = evs[cur] ? cur : "";
+
+  const pills = $("rolePills");
+  pills.innerHTML = "";
+  [["", "الكل (" + all.length + ")"], ["participant", "المشاركات (" + n("participant") + ")"], ["facilitator", "الميسّرات (" + n("facilitator") + ")"], ["trainer", "المدرّبات (" + n("trainer") + ")"]]
+    .forEach(([v, t]) => {
+      const b = document.createElement("button");
+      b.className = "pill" + (roleFilter === v ? " on" : "");
+      b.textContent = t;
+      b.onclick = () => { roleFilter = v; render(); };
+      pills.append(b);
+    });
+
+  const body = $("tbody");
+  body.innerHTML = "";
+  filtered().forEach((c) => {
+    const tr = document.createElement("tr");
+    if (c.status === "revoked") tr.style.opacity = 0.55;
+    const td = (t, cls) => { const x = document.createElement("td"); if (cls) x.className = cls; x.textContent = t || ""; return x; };
+    tr.append(td(c.code, "code"));
+
+    const who = document.createElement("td");
+    const s = document.createElement("strong"); s.textContent = c.name;
+    const m = document.createElement("div"); m.style.cssText = "font-size:.75rem;color:#7a6670;direction:ltr;text-align:right"; m.textContent = c.email;
+    const sent = document.createElement("div"); sent.style.cssText = "font-size:.7rem;color:#2e7d4f"; sent.textContent = c.emailSentAt ? "✔ أُرسل الإيميل" : "";
+    who.append(s, m, sent);
+    tr.append(who);
+
+    const r = document.createElement("td");
+    const rb = document.createElement("span"); rb.className = "badge b-" + c.role; rb.textContent = ROLES[c.role].label;
+    r.append(rb); tr.append(r);
+
+    tr.append(td(c.event));
+    tr.append(td(fmt(c.start) + (c.end && c.end !== c.start ? " - " + fmt(c.end) : "")));
+
+    const st = document.createElement("td");
+    const sb = document.createElement("span"); sb.className = "badge b-" + c.status; sb.textContent = c.status === "revoked" ? "ملغاة" : "سارية";
+    st.append(sb); tr.append(st);
+
+    const act = document.createElement("td");
+    const box = document.createElement("div"); box.className = "acts";
+    const mk = (label, fn, cls) => { const b = document.createElement("button"); b.className = "btn sm " + (cls || "sec"); b.textContent = label; b.onclick = () => run(() => fn(c)); return b; };
+    box.append(
+      mk("عرض", (c) => window.open(CERT_BASE + c.code, "_blank")),
+      mk("نسخ الرابط", async (c) => { await navigator.clipboard.writeText(CERT_BASE + c.code); say("تم نسخ الرابط ✔"); }),
+      mk("إيميل", async (c) => { await sendEmail(c); await load(); say("تم إرسال الإيميل ✔"); }),
+      mk("تعديل", editRecord),
+      mk(c.status === "revoked" ? "تفعيل" : "إلغاء", async (c) => { await updateDoc(doc(db, "certificates", c.code), { status: c.status === "revoked" ? "active" : "revoked" }); await load(); }),
+      mk("حذف", async (c) => { if (!confirm("حذف هذي الشهادة نهائياً؟")) return; await deleteDoc(doc(db, "certificates", c.code)); await load(); }, "red")
+    );
+    act.append(box); tr.append(act);
+    body.append(tr);
+  });
+}
+$("q").oninput = render;
+$("evSel").onchange = render;
+
+async function editRecord(c) {
+  const name = prompt("الاسم:", c.name);
+  if (name === null) return;
+  const email = prompt("الإيميل:", c.email);
+  if (email === null) return;
+  if (!name.trim() || !EMAIL_RE.test(email.trim())) { say("الاسم أو الإيميل غير صحيح"); return; }
+  const upd = { name: name.trim(), email: email.trim().toLowerCase() };
+  if (upd.email !== c.email) upd.emailSentAt = "";
+  await updateDoc(doc(db, "certificates", c.code), upd);
+  await load();
+  say("تم التعديل ✔");
+}
+
+/* ===== الإيميل (EmailJS) ===== */
+async function sendEmail(c) {
+  if (!EMAILJS.publicKey || !EMAILJS.serviceId || !EMAILJS.templateId) {
+    throw new Error("الإيميل لسا مش مربوط (المرحلة 3)");
+  }
+  await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, {
+    to_email: c.email, to_name: c.name, event: c.event,
+    role_title: ROLES[c.role].title, cert_link: CERT_BASE + c.code, from_name: "مبادرة مساحة"
+  }, { publicKey: EMAILJS.publicKey });
+  await updateDoc(doc(db, "certificates", c.code), { emailSentAt: new Date().toISOString() });
+}
+$("sendAll").onclick = () => run(async () => {
+  const list = all.filter((c) => c.status === "active" && c.email && !c.emailSentAt);
+  if (!list.length) { say("كل الإيميلات انبعتت ✔"); return; }
+  if (!confirm("رح يتم إرسال " + list.length + " إيميل. نكمل؟")) return;
+  let ok = 0;
+  for (let i = 0; i < list.length; i++) {
+    say("جاري الإرسال " + (i + 1) + " من " + list.length + "...");
+    try { await sendEmail(list[i]); ok++; }
+    catch (e) { console.error(e); say("وقف الإرسال: " + (e.text || e.message)); break; }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  await load();
+  say("تم إرسال " + ok + " إيميل ✔");
+});
+
+/* ===== إصدار فردي ===== */
+$("sIssue").onclick = () => run(async () => {
+  const d = readDetails("s_");
+  if (!checkDetails(d)) return;
+  const name = $("sName").value.trim(), email = $("sEmail").value.trim(), role = $("sRole").value;
+  if (!name) { say("اكتبي الاسم"); return; }
+  if (!EMAIL_RE.test(email)) { say("الإيميل غير صحيح"); return; }
+  if (isDup(email, d.event, role)) { say("هذي الشهادة صادرة سابقاً لنفس الإيميل والفعالية"); return; }
+  const c = newRecord(d, name, email, role);
+  await saveRecords([c]);
+  $("sName").value = ""; $("sEmail").value = "";
+  await load();
+  say("تم الإصدار ✔ " + c.code);
+});
+
+/* ===== استيراد جماعي ===== */
+function splitRow(line) {
+  return line.split(/\t|,|;|،/).map((s) => s.trim().replace(/^"+|"+$/g, "").trim()).filter(Boolean);
+}
+function parseBulk(text, code) {
+  const ok = [], bad = [];
+  const want = code.trim().toLowerCase();
+  text.replace(/\uFEFF/g, "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean).forEach((line) => {
+    const f = splitRow(line);
+    const email = f.find((x) => EMAIL_RE.test(x)) || "";
+    if (!email && /timestamp|e-?mail|name|الاسم|البريد|ايميل|الإيميل|الطابع/i.test(line)) return;
+    const hasCode = want ? f.some((x) => x.toLowerCase() === want) : true;
+    const name = f.find((x) => x !== email && x.toLowerCase() !== want && !EMAIL_RE.test(x) && !DATE_RE.test(x) && !/^\d+$/.test(x)) || "";
+    let reason = "";
+    if (!name) reason = "الاسم ناقص";
+    else if (!email) reason = "الإيميل ناقص أو غير صحيح";
+    else if (!hasCode) reason = "رمز الحضور غير صحيح أو ناقص";
+    (reason ? bad : ok).push({ name, email: email.toLowerCase(), reason });
+  });
+  return { ok, bad };
+}
+$("bFile").onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { $("bText").value = r.result; say("تم تحميل الملف، اضغطي تحليل القائمة"); };
+  r.readAsText(f, "utf-8");
+};
+$("bAnalyze").onclick = () => run(async () => {
+  const d = readDetails("b_");
+  if (!checkDetails(d)) return;
+  const text = $("bText").value.trim();
+  if (!text) { say("الصقي القائمة أول"); return; }
+  const role = $("bRole").value;
+  const { ok, bad } = parseBulk(text, $("bCode").value);
+  const seen = new Set();
+  let skipped = 0;
+  const fresh = [];
+  ok.forEach((x) => {
+    const k = x.email;
+    if (seen.has(k) || isDup(x.email, d.event, role)) { skipped++; return; }
+    seen.add(k); fresh.push(x);
+  });
+  pending = { ok: fresh, bad, skipped, d, role };
+  renderPending();
+});
+function renderPending() {
+  const box = $("bResult");
+  box.innerHTML = "";
+  const s = document.createElement("div");
+  s.className = "summary";
+  s.textContent = "جاهزة للإصدار: " + pending.ok.length + "  |  تحتاج مراجعة: " + pending.bad.length + "  |  مكررة (صادرة سابقاً): " + pending.skipped;
+  box.append(s);
+
+  if (pending.ok.length) {
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.style.marginTop = "10px";
+    p.textContent = pending.ok.slice(0, 30).map((x) => x.name).join("، ") + (pending.ok.length > 30 ? " ..." : "");
+    box.append(p);
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = "إصدار " + pending.ok.length + " شهادة";
+    b.onclick = () => run(async () => {
+      const list = pending.ok.map((x) => newRecord(pending.d, x.name, x.email, pending.role));
+      await saveRecords(list);
+      pending.ok = [];
+      await load();
+      renderPending();
+      say("تم إصدار " + list.length + " شهادة ✔ من تبويب السجلات اضغطي إرسال الإيميلات");
+    });
+    box.append(b);
+  }
+
+  if (pending.bad.length) {
+    const t = document.createElement("div");
+    t.className = "title";
+    t.style.marginTop = "18px";
+    t.textContent = "تحتاج مراجعة (صححيها واعتمديها)";
+    box.append(t);
+    pending.bad.forEach((x, idx) => {
+      const r = document.createElement("div");
+      r.className = "row";
+      const n = document.createElement("input"); n.value = x.name; n.placeholder = "الاسم";
+      const e = document.createElement("input"); e.value = x.email; e.placeholder = "الإيميل"; e.dir = "ltr";
+      const why = document.createElement("span"); why.className = "hint"; why.style.margin = "0"; why.textContent = x.reason;
+      const okb = document.createElement("button"); okb.className = "btn sm"; okb.textContent = "اعتماد";
+      okb.onclick = () => {
+        if (!n.value.trim() || !EMAIL_RE.test(e.value.trim())) { say("الاسم أو الإيميل غير صحيح"); return; }
+        pending.ok.push({ name: n.value.trim(), email: e.value.trim().toLowerCase(), reason: "" });
+        pending.bad.splice(idx, 1);
+        renderPending();
+      };
+      const no = document.createElement("button"); no.className = "btn sm sec"; no.textContent = "تجاهل";
+      no.onclick = () => { pending.bad.splice(idx, 1); renderPending(); };
+      r.append(n, e, why, okb, no);
+      box.append(r);
+    });
+  }
+}
+
+/* ===== التبويبات والدخول ===== */
+document.querySelectorAll(".tab").forEach((b) => {
+  b.onclick = () => {
+    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
+    ["records", "single", "bulk"].forEach((p) => ($("pane-" + p).style.display = p === b.dataset.t ? "block" : "none"));
+  };
+});
+$("lBtn").onclick = async () => {
+  $("lMsg").textContent = "";
+  try { await signInWithEmailAndPassword(auth, $("lEmail").value.trim(), $("lPass").value); }
+  catch (e) { $("lMsg").textContent = "الإيميل أو كلمة السر غير صحيحة"; }
+};
+$("logout").onclick = () => signOut(auth);
+$("deniedOut").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, (user) => {
+  $("loginBox").style.display = !user ? "block" : "none";
+  $("denied").style.display = user && !ADMIN_EMAILS.includes(user.email) ? "block" : "none";
+  const isAdmin = !!user && ADMIN_EMAILS.includes(user.email);
+  $("app").style.display = isAdmin ? "flex" : "none";
+  if (isAdmin) { $("who").textContent = user.email; run(load); }
+});
+</script>
+</body>
+</html>

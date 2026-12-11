@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اكتشفي مساحتك | مساحة</title>
+  <link rel="stylesheet" href="style.css?v=20261123c" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+      <a href="about.html" data-en="About Us" data-ar="عن مساحة">عن مساحة</a>
+      <a href="workshops.html" data-en="Workshops" data-ar="الورشات والفعاليات">الورشات والفعاليات</a>
+      <a href="paths.html" data-en="Learning Paths" data-ar="المسارات التعليمية">المسارات التعليمية</a>
+      <a href="discover.html" class="active" data-en="Discover" data-ar="اكتشفي مساحتك">اكتشفي مساحتك</a>
+      <a href="opportunities.html" data-en="Opportunities" data-ar="الفرص">الفرص</a>
+      <a href="members.html" data-en="Community" data-ar="مجتمع مساحة">مجتمع مساحة</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصلي معنا">تواصلي معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-btn" id="langBtn">EN</button>
+      <a href="login.html" id="authBtn" class="btn btn-solid btn-sm" data-en="Login / Sign up" data-ar="دخول / إنشاء حساب">دخول / إنشاء حساب</a>
+    </div>
+  </header>
+
+  <section class="hero" style="grid-template-columns: 1fr; text-align: center;">
+    <div class="hero-text">
+      <p class="eyebrow" data-en="DISCOVER YOURSELF" data-ar="DISCOVER YOURSELF">DISCOVER YOURSELF</p>
+      <h1>
+        <span data-en="Discover" data-ar="اكتشفي">اكتشفي</span>
+        <span class="accent" data-en="Your Space" data-ar="مساحتك">مساحتك</span>
+      </h1>
+      <p data-en="Every woman has something special, and sometimes she just needs the right questions to discover it." data-ar="كل إنسانة عندها شي مميز، وأحياناً نحتاج بس الأسئلة الصح حتى نكتشفه.">كل إنسانة عندها شي مميز، وأحياناً نحتاج بس الأسئلة الصح حتى نكتشفه.</p>
+    </div>
+  </section>
+
+  <section style="padding: 40px 6%; max-width: 760px; margin: 0 auto;">
+    <div id="needLogin" class="quiz-box" style="display: none; text-align: center;">
+      <h2 class="quiz-question">سجلي دخولك أولاً</h2>
+      <p class="quiz-hint">عشان نحفظ إجاباتك ونتائجك في ملفك، لازم تسجلين دخول.</p>
+      <a href="login.html" class="btn btn-solid" style="margin-top: 16px;">دخول / إنشاء حساب</a>
+    </div>
+
+    <div id="quizBox" class="quiz-box" style="display: none;">
+      <div class="quiz-progress">
+        <span id="stageNum"></span>
+        <div class="bar"><div class="bar-fill" id="bar"></div></div>
+      </div>
+      <h2 id="stageTitle" class="quiz-question"></h2>
+      <p id="stageIntro" class="quiz-hint"></p>
+      <div id="questionsWrap" style="margin-top: 20px;"></div>
+      <p id="err" class="error-msg"></p>
+      <div class="quiz-nav">
+        <button class="btn btn-outline btn-sm" id="prevBtn">السابق</button>
+        <button class="btn btn-solid btn-sm" id="nextBtn">التالي</button>
+      </div>
+    </div>
+
+    <div id="resultBox" class="quiz-box" style="display: none;">
+      <h2 class="quiz-question" style="color: var(--plum);">مساحتك اكتشفت ملامحك!</h2>
+      <p class="quiz-hint">هذي توصيات مبنية على إجاباتك فقط، وليست تشخيصاً نفسياً ولا اختباراً علمياً.</p>
+      <div id="resultContent" style="margin-top: 20px; text-align: right;"></div>
+      <div class="quiz-nav" style="justify-content: center; margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="dashboard.html" class="btn btn-solid btn-sm">ابدئي مسارك</a>
+        <button class="btn btn-outline btn-sm" id="restartBtn">أعيدي الاختبار</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+      <p data-en="Together, we make a more beautiful impact." data-ar="معاً.. نصنع أثراً أجمل">معاً.. نصنع أثراً أجمل</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Quick Links" data-ar="روابط سريعة">روابط سريعة</h4>
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+      <a href="about.html" data-en="About Us" data-ar="عن مساحة">عن مساحة</a>
+      <a href="workshops.html" data-en="Workshops" data-ar="الورشات والفعاليات">الورشات والفعاليات</a>
+      <a href="opportunities.html" data-en="Opportunities" data-ar="الفرص">الفرص</a>
+      <a href="paths.html" data-en="Learning Paths" data-ar="المسارات التعليمية">المسارات التعليمية</a>
+      <a href="discover.html" data-en="Discover" data-ar="اكتشفي مساحتك">اكتشفي مساحتك</a>
+      <a href="members.html" data-en="Community" data-ar="مجتمع مساحة">مجتمع مساحة</a>
+      <a href="learning.html" data-en="Learning Space" data-ar="مساحة التعلم">مساحة التعلم</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصلي معنا">تواصلي معنا</a>
+    </div>
+        <div class="footer-col">
+      <h4 data-en="Contact Us" data-ar="تواصلي معنا">تواصلي معنا</h4>
+      <div class="socials">
+        <a href="https://www.instagram.com/masaha.2/" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a href="https://wa.me/962776372035" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+      </div>
+      <p style="font-size: 13px; opacity: .85; margin-top: 10px;">@masaha.2</p>
+      <p style="font-size: 13px; opacity: .85;">٠٧٧٦٣٧٢٠٣٥</p>
+      <p style="font-size: 13px; opacity: .85; margin-top: 6px;" data-en="Founded by: Rawah Al-Zaitoni" data-ar="تأسست بواسطة: روعة الزيتوني">تأسست بواسطة: روعة الزيتوني</p>
+    </div>
+    <div class="copyright">© 2026 مساحة. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3FEwAX1YjEjk0jMOl9qMzYrODhsl9euE",
+      authDomain: "masaha-90af5.firebaseapp.com",
+      projectId: "masaha-90af5",
+      appId: "1:613896033421:web:28e784f607b435d9337ec4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+
+    // ===== بيانات الاهتمامات والمسارات =====
+    const INTEREST_MAP = {
+      tech:       { t: "التكنولوجيا والبرمجة", field: "التقنية والبرمجة", paths: ["Python", "HTML and CSS", "JavaScript"], ws: "التقنية", activity: "ابني صفحة تعريفية بسيطة عن نفسك" },
+      tools:      { t: "استكشاف الأدوات الرقمية", field: "الأدوات الرقمية", paths: ["Canva", "Git and GitHub"], ws: "التقنية", activity: "جربي أداة رقمية جديدة وصممي بها منشوراً" },
+      arts:       { t: "الفنون والحرف", field: "الفنون والحرف", paths: [], ws: "الإبداع", activity: "اصنعي عملاً فنياً صغيراً وشاركيه" },
+      design:     { t: "التصميم والرسم", field: "التصميم", paths: ["Graphic Design", "Canva"], ws: "الإبداع", activity: "صممي شعاراً بسيطاً لفكرة تحبينها" },
+      writing:    { t: "الكتابة والقراءة", field: "الكتابة والمحتوى", paths: ["Creative Writing"], ws: "الإبداع", activity: "اكتبي قصة قصيرة من حوالي ٢٠٠ كلمة" },
+      photo:      { t: "التصوير وتحرير الفيديو", field: "التصوير والفيديو", paths: ["Photography", "Video Editing"], ws: "الإبداع", activity: "صوري ١٠ صور عن موضوع واحد" },
+      content:    { t: "صناعة المحتوى", field: "صناعة المحتوى", paths: ["Content Creation", "Video Editing"], ws: "الإبداع", activity: "اعملي منشوراً قصيراً عن شي تعلمتيه" },
+      speaking:   { t: "الإلقاء والتحدث أمام الناس", field: "التواصل والإلقاء", paths: ["Public Speaking", "Communication Skills"], ws: "التطوير الشخصي", activity: "سجلي فيديو ٦٠ ثانية تعرّفين فيه بنفسك" },
+      volunteer:  { t: "العمل التطوعي ومساعدة الآخرين", field: "العمل التطوعي", paths: ["Leadership", "Communication Skills"], ws: "التواصل والقيادة", activity: "شاركي في مبادرة تطوعية صغيرة" },
+      leadership: { t: "القيادة وتنظيم الفعاليات", field: "القيادة والتنظيم", paths: ["Leadership", "Time Management"], ws: "التواصل والقيادة", activity: "نظمي لقاءً صغيراً لمجموعة من الصديقات" },
+      business:   { t: "ريادة الأعمال", field: "ريادة الأعمال", paths: ["Starting a Small Business", "Business Planning"], ws: "ريادة الأعمال", activity: "اكتبي فكرة مشروع في صفحة واحدة" },
+      research:   { t: "البحث وحل المشكلات", field: "البحث والتحليل", paths: ["Critical Thinking", "Problem Solving", "Data Analysis"], ws: "التقنية", activity: "خذي مشكلة صغيرة من يومك واكتبي ٣ حلول لها" },
+      personal:   { t: "التطوير الشخصي واكتشاف الذات", field: "التطوير الشخصي", paths: ["Time Management", "Critical Thinking"], ws: "التطوير الشخصي", activity: "اكتبي هدفاً شهرياً وتابعيه أسبوعياً" },
+      practical:  { t: "المهارات العملية", field: "المهارات العملية", paths: [], ws: "التطوير الشخصي", activity: "جربي حرفة يدوية جديدة وصوريها" },
+      other:      { t: "مجال آخر", field: "مجال آخر", paths: [], ws: "التطوير الشخصي", activity: "جربي نشاطاً جديداً وسجلي ملاحظاتك" }
+    };
+
+    const SKILL_LABEL = {
+      organize: "التنظيم والترتيب", design: "التصميم أو الكتابة", tech: "حل المشكلات التقنية",
+      advice: "تقديم النصائح والأفكار", teach: "الشرح والتعليم", content: "التصوير وصناعة المحتوى",
+      communicate: "التواصل والتنسيق", other: "مهارة أخرى"
+    };
+
+    const IMPROVE_LABEL = {
+      organize: "التنظيم والتخطيط", tech: "البرمجة والتقنية", communicate: "التواصل والإلقاء",
+      leadership: "القيادة", time: "إدارة الوقت", critical: "التفكير النقدي",
+      problem: "حل المشكلات", confidence: "الثقة بالنفس", design: "التصميم"
+    };
+
+    const IMPROVE_PATHS = {
+      organize: ["Time Management"], tech: ["Python", "JavaScript"], communicate: ["Communication Skills"],
+      leadership: ["Leadership"], time: ["Time Management"], critical: ["Critical Thinking"],
+      problem: ["Problem Solving"], confidence: ["Public Speaking"], design: ["Graphic Design"]
+    };
+
+    const GOAL_LABEL = {
+      discover: "اكتشاف مواهبي", learn: "تعلم مهارة جديدة", employment: "الاستعداد لسوق العمل",
+      business: "إطلاق مشروع خاص", confidence: "تطوير ثقتي بنفسي", portfolio: "بناء ملف أعمال",
+      volunteer: "إيجاد فرص تطوعية", connect: "التواصل مع أشخاص يشاركونني اهتماماتي", trainer: "أن أصبح مدربة أو مرشدة"
+    };
+
+    const GOAL_PATHS = {
+      employment: ["CV Writing", "Interview Preparation"],
+      business: ["Starting a Small Business", "Business Planning"],
+      confidence: ["Public Speaking"],
+      trainer: ["Leadership", "Public Speaking"]
+    };
+
+    const RES_TECH = [
+      { n: "freeCodeCamp", u: "https://www.freecodecamp.org" },
+      { n: "MDN Web Docs", u: "https://developer.mozilla.org" },
+      { n: "Harvard CS50", u: "https://cs50.harvard.edu/x" }
+    ];
+    const RES_GENERAL = [
+      { n: "Khan Academy", u: "https://www.khanacademy.org" },
+      { n: "Microsoft Learn", u: "https://learn.microsoft.com" }
+    ];
+
+    const STAGES = [
+      {
+        title: "اهتماماتي",
+        intro: "اختاري كل المجالات اللي تستمتعين بها، وتقدرين تختارين أكثر من وحدة.",
+        questions: [
+          { id: "interests", type: "multi", q: "ما المجالات اللي تستمتعين بها؟",
+            options: Object.entries(INTEREST_MAP).map(([v, o]) => ({ v, t: o.t })) }
+        ]
+      },
+      {
+        title: "قدراتي",
+        intro: "هنا نفرق بين اللي تحبينه، واللي تعرفين تسوينه فعلاً.",
+        questions: [
+          { id: "skills", type: "multi", q: "ما المهارات اللي عندك حالياً؟", optional: true,
+            options: Object.entries(SKILL_LABEL).map(([v, t]) => ({ v, t })) },
+          { id: "helpFor", type: "text", optional: true, q: "ما الشي اللي يطلب منك الناس مساعدتك فيه؟" },
+          { id: "workshops", type: "single", q: "هل شاركتِ في دورات أو ورشات أو مبادرات قبل؟",
+            options: [
+              { v: "many", t: "نعم، عدة مرات" }, { v: "few", t: "نعم، مرة أو مرتين" },
+              { v: "want", t: "لا، لكن أرغب في ذلك" }, { v: "explore", t: "لا، وما زلت أكتشف اهتماماتي" }
+            ] },
+          { id: "projects", type: "single", q: "هل سبق أن عملتِ على مشاريع خاصة بكِ؟",
+            options: [
+              { v: "many", t: "نعم، أكثر من مشروع" }, { v: "one", t: "نعم، مشروع واحد" },
+              { v: "want", t: "لا، لكن أرغب في تجربة ذلك" }
+            ] },
+          { id: "strengths", type: "text", optional: true, q: "ما أكثر شي تشعرين أنك متميزة فيه؟ (اكتبيه بكلماتك)" },
+          { id: "improve", type: "multi", q: "ما المهارات اللي تبين تطورينها؟", optional: true,
+            options: Object.entries(IMPROVE_LABEL).map(([v, t]) => ({ v, t })) }
+        ]
+      },
+      {
+        title: "أسلوبي في العمل والتعلم",
+        intro: "كيف تحبين تشتغلين وتتعلمين؟",
+        questions: [
+          { id: "teamwork", type: "single", q: "هل تفضلين العمل الفردي أو الجماعي؟",
+            options: [{ v: "solo", t: "فردي" }, { v: "team", t: "جماعي" }] },
+          { id: "learnStyle", type: "single", q: "هل تفضلين التعلم العملي أو النظري؟",
+            options: [{ v: "practical", t: "عملي وتجربة مباشرة" }, { v: "theory", t: "نظري وقراءة" }] },
+          { id: "problems", type: "single", q: "هل تستمتعين بحل المشكلات؟",
+            options: [{ v: "yes", t: "نعم" }, { v: "no", t: "ليس كثيراً" }] },
+          { id: "taskStyle", type: "single", q: "هل تفضلين المهام الإبداعية أو المنظمة؟",
+            options: [{ v: "creative", t: "إبداعية ومرنة" }, { v: "structured", t: "منظمة وواضحة" }] },
+          { id: "teach", type: "single", q: "هل تستمتعين بتعليم الآخرين؟",
+            options: [{ v: "yes", t: "نعم" }, { v: "no", t: "ليس الآن" }] },
+          { id: "format", type: "single", q: "هل تفضلين الورشات أونلاين أو حضورياً؟",
+            options: [{ v: "online", t: "أونلاين" }, { v: "inperson", t: "حضورياً" }] }
+        ]
+      },
+      {
+        title: "إمكانياتي",
+        intro: "هذي المعلومات تساعدنا نقترح لك شي يناسب وضعك.",
+        questions: [
+          { id: "device", type: "single", q: "وش الجهاز اللي عندك؟",
+            options: [{ v: "laptop", t: "لابتوب أو كمبيوتر" }, { v: "phone", t: "هاتف ذكي فقط" }] },
+          { id: "weeklyTime", type: "single", q: "كم ساعة تقدرين تخصصين للتعلم أسبوعياً؟",
+            options: [{ v: "lt2", t: "أقل من ساعتين" }, { v: "2to5", t: "من ٢ إلى ٥ ساعات" }, { v: "5to10", t: "من ٥ إلى ١٠ ساعات" }, { v: "gt10", t: "أكثر من ١٠ ساعات" }] },
+          { id: "internet", type: "single", q: "كيف هو اتصال الإنترنت عندك؟",
+            options: [{ v: "stable", t: "مستقر" }, { v: "unstable", t: "غير مستقر أحياناً" }] },
+          { id: "freePref", type: "single", q: "هل تفضلين مصادر تعلم مجانية؟",
+            options: [{ v: "yes", t: "نعم" }, { v: "no", t: "لا مانع من المدفوعة" }] },
+          { id: "inPerson", type: "single", q: "هل تقدرين تحضرين فعاليات حضورية؟",
+            options: [{ v: "yes", t: "نعم" }, { v: "no", t: "صعب علي حالياً" }] }
+        ]
+      },
+      {
+        title: "طموحاتي",
+        intro: "اختاري أهدافك من هالفترة، وتقدرين تختارين أكثر من واحد.",
+        questions: [
+          { id: "goals", type: "multi", q: "ما أهدافك من مساحة؟",
+            options: Object.entries(GOAL_LABEL).map(([v, t]) => ({ v, t })) }
+        ]
+      }
+    ];
+
+    let uid = null;
+    let answers = {};
+    let current = 0;
+    let completed = false;
+
+    function stageValid(stage) {
+      return stage.questions.every((q) => {
+        if (q.optional || q.type === "text") return true;
+        if (q.type === "multi") return (answers[q.id] || []).length > 0;
+        return answers[q.id] !== undefined;
+      });
+    }
+
+    function render() {
+      const stage = STAGES[current];
+      $("stageNum").textContent = `المرحلة ${current + 1} من ${STAGES.length}`;
+      $("bar").style.width = `${((current + 1) / STAGES.length) * 100}%`;
+      $("stageTitle").textContent = stage.title;
+      $("stageIntro").textContent = stage.intro;
+      $("err").textContent = "";
+
+      const wrap = $("questionsWrap");
+      wrap.innerHTML = "";
+
+      stage.questions.forEach((q) => {
+        const block = document.createElement("div");
+        block.style.cssText = "margin-bottom: 26px;";
+
+        const h = document.createElement("h3");
+        h.textContent = q.q;
+        h.style.cssText = "color: var(--plum); margin-bottom: 10px; font-size: 18px;";
+        block.appendChild(h);
+
+        if (q.type === "text") {
+          const ta = document.createElement("textarea");
+          ta.className = "quiz-input";
+          ta.rows = 2;
+          ta.placeholder = "اكتبي بكلماتك (اختياري)";
+          ta.value = answers[q.id] || "";
+          ta.style.maxWidth = "none";
+          ta.addEventListener("input", () => { answers[q.id] = ta.value; });
+          block.appendChild(ta);
+        } else {
+          const box = document.createElement("div");
+          box.className = "quiz-options";
+          box.style.maxWidth = "none";
+
+          q.options.forEach((opt) => {
+            const b = document.createElement("button");
+            b.className = "option";
+            b.textContent = opt.t;
+            const selected = q.type === "multi"
+              ? (answers[q.id] || []).includes(opt.v)
+              : answers[q.id] === opt.v;
+            if (selected) b.classList.add("selected");
+
+            b.addEventListener("click", () => {
+              if (q.type === "multi") {
+                const arr = answers[q.id] || [];
+                answers[q.id] = arr.includes(opt.v) ? arr.filter((x) => x !== opt.v) : [...arr, opt.v];
+              } else {
+                answers[q.id] = opt.v;
+              }
+              render();
+            });
+            box.appendChild(b);
+          });
+          block.appendChild(box);
+        }
+        wrap.appendChild(block);
+      });
+
+      $("prevBtn").style.visibility = current === 0 ? "hidden" : "visible";
+      $("nextBtn").textContent = current === STAGES.length - 1 ? "عرض نتائجي" : "التالي";
+    }
+
+    async function save(extra = {}) {
+      if (!uid) return;
+      await setDoc(doc(db, "private_profiles", uid), {
+        discovery: {
+          answers,
+          stage: current,
+          completed,
+          updatedAt: new Date().toISOString(),
+          ...extra
+        }
+      }, { merge: true });
+    }
+
+    function computeResults() {
+      const interests = answers.interests || [];
+      const fields = [...new Set(interests.map((v) => INTEREST_MAP[v]?.field).filter(Boolean))];
+
+      const paths = new Set();
+      interests.forEach((v) => (INTEREST_MAP[v]?.paths || []).forEach((p) => paths.add(p)));
+      (answers.improve || []).forEach((v) => (IMPROVE_PATHS[v] || []).forEach((p) => paths.add(p)));
+      (answers.goals || []).forEach((v) => (GOAL_PATHS[v] || []).forEach((p) => paths.add(p)));
+
+      const workshopCats = [...new Set(interests.map((v) => INTEREST_MAP[v]?.ws).filter(Boolean))];
+
+      const abilities = (answers.skills || []).map((v) => SKILL_LABEL[v]).filter(Boolean);
+      if (answers.strengths && answers.strengths.trim()) abilities.push(answers.strengths.trim());
+
+      const toDevelop = (answers.improve || []).map((v) => IMPROVE_LABEL[v]).filter(Boolean);
+
+      const demonstrated = [];
+      if (answers.projects === "many") demonstrated.push("عملتِ على مشاريع خاصة أكثر من مرة");
+      if (answers.projects === "one") demonstrated.push("عملتِ على مشروع خاص واحد على الأقل");
+      if (answers.workshops === "many") demonstrated.push("شاركتِ في ورشات أو مبادرات عدة مرات");
+      if (answers.workshops === "few") demonstrated.push("شاركتِ في ورشة أو مبادرة واحدة أو اثنتين");
+
+      const activities = interests.map((v) => INTEREST_MAP[v]?.activity).filter(Boolean).slice(0, 4);
+      const hasTech = interests.some((v) => ["tech", "tools", "research"].includes(v));
+
+      return {
+        interests: interests.map((v) => INTEREST_MAP[v]?.t).filter(Boolean),
+        abilities,
+        demonstrated,
+        toDevelop,
+        fields,
+        paths: [...paths],
+        workshopCats,
+        resources: hasTech ? RES_TECH.concat(RES_GENERAL) : RES_GENERAL,
+        activities,
+        goals: (answers.goals || []).map((v) => GOAL_LABEL[v]).filter(Boolean)
+      };
+    }
+
+    function addSection(container, title, items) {
+      if (!items || !items.length) return;
+      const h = document.createElement("h3");
+      h.textContent = title;
+      h.style.cssText = "color: var(--plum); margin: 24px 0 10px;";
+      container.appendChild(h);
+      const ul = document.createElement("ul");
+      ul.style.cssText = "padding-right: 20px; line-height: 2;";
+      items.forEach((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+      container.appendChild(ul);
+    }
+
+    function showResults(r) {
+      $("quizBox").style.display = "none";
+      $("resultBox").style.display = "block";
+      const c = $("resultContent");
+      c.innerHTML = "";
+
+      addSection(c, "ما تستمتعين به (من اهتماماتك)", r.interests.map((t) => `${t}: لأنك اخترتِه في الاهتمامات`));
+      addSection(c, "ما تعرفين تسوينه (من قدراتك)", r.abilities.map((t) => `${t}: حسب ما ذكرتيه في القدرات`));
+      addSection(c, "ما أظهرتيه في العمل", r.demonstrated.map((t) => `${t}`));
+      addSection(c, "مهارات تبين تطورينها", r.toDevelop.map((t) => `${t}: لأنك اخترتِها للتطوير`));
+      addSection(c, "مجالات مقترحة لاستكشافها", r.fields.map((t) => `${t}: مرتبط باهتماماتك`));
+      addSection(c, "مسارات تعليمية مقترحة", r.paths.map((t) => `${t}: مبني على اهتماماتك وأهدافك`));
+      addSection(c, "ورشات مقترحة في مساحة", r.workshopCats.map((t) => `ورشات قسم ${t}: لأنها تتوافق مع اهتماماتك`));
+      addSection(c, "مصادر تعلم مجانية", r.resources.map((x) => `${x.n}: ${x.u}`));
+      addSection(c, "أنشطة عملية تقدرين تجربينها", r.activities);
+      addSection(c, "خطواتك التالية", [
+        "اختاري مساراً واحداً للبداية، وابدئي بأول درس فقط",
+        "حددي وقتاً أسبوعياً يناسب إمكانياتك",
+        "شاركي في ورشة من الأقسام المقترحة",
+        "أضيفي أول إنجاز لكِ في ملفك الشخصي"
+      ]);
+    }
+
+    function showQuiz() {
+      $("resultBox").style.display = "none";
+      $("quizBox").style.display = "block";
+      render();
+    }
+
+    $("nextBtn").addEventListener("click", async () => {
+      const stage = STAGES[current];
+      if (!stageValid(stage)) {
+        $("err").textContent = "اختاري إجابة لكل سؤال قبل ما تكملين";
+        return;
+      }
+      if (current < STAGES.length - 1) {
+        current++;
+        await save();
+        render();
+      } else {
+        completed = true;
+        const results = computeResults();
+        await save({ results });
+        showResults(results);
+      }
+    });
+
+    $("prevBtn").addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        render();
+      }
+    });
+
+    $("restartBtn").addEventListener("click", async () => {
+      answers = {};
+      current = 0;
+      completed = false;
+      await save();
+      showQuiz();
+    });
+
+    $("langBtn").addEventListener("click", () => {});
+
+    onAuthStateChanged(auth, async (user) => {
+      const btn = $("authBtn");
+      if (user) {
+        btn.textContent = "خروج";
+        btn.href = "#";
+        btn.onclick = async (e) => {
+          e.preventDefault();
+          await signOut(auth);
+          location.reload();
+        };
+
+        uid = user.uid;
+        $("needLogin").style.display = "none";
+
+        const snap = await getDoc(doc(db, "private_profiles", uid));
+        const d = snap.exists() ? snap.data().discovery : null;
+
+        if (d) {
+          answers = d.answers || {};
+          current = Math.min(d.stage || 0, STAGES.length - 1);
+          completed = !!d.completed;
+        }
+
+        if (completed) {
+          showResults(d.results || computeResults());
+        } else {
+          showQuiz();
+        }
+      } else {
+        btn.textContent = "دخول / إنشاء حساب";
+        btn.href = "login.html";
+        btn.onclick = null;
+        $("needLogin").style.display = "block";
+        $("quizBox").style.display = "none";
+        $("resultBox").style.display = "none";
+      }
+    });
+  </script>
+  <script src="lang.js"></script>
+</body>
+</html>

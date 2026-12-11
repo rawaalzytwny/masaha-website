@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الورشات والفعاليات | مساحة</title>
+  <link rel="stylesheet" href="style.css?v=20261123c" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+      <a href="about.html" data-en="About Us" data-ar="عن مساحة">عن مساحة</a>
+      <a href="workshops.html" class="active" data-en="Workshops" data-ar="الورشات والفعاليات">الورشات والفعاليات</a>
+      <a href="paths.html" data-en="Learning Paths" data-ar="المسارات التعليمية">المسارات التعليمية</a>
+      <a href="discover.html" data-en="Discover" data-ar="اكتشفي مساحتك">اكتشفي مساحتك</a>
+      <a href="opportunities.html" data-en="Opportunities" data-ar="الفرص">الفرص</a>
+      <a href="members.html" data-en="Community" data-ar="مجتمع مساحة">مجتمع مساحة</a>
+      <a href="learning.html" data-en="Learning Space" data-ar="مساحة التعلم">مساحة التعلم</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصلي معنا">تواصلي معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-btn" id="langBtn">EN</button>
+      <a href="login.html" id="authBtn" class="btn btn-solid btn-sm" data-en="Login / Sign up" data-ar="دخول / إنشاء حساب">دخول / إنشاء حساب</a>
+    </div>
+  </header>
+
+  <section class="hero" style="grid-template-columns: 1fr; text-align: center;">
+    <div class="hero-text">
+      <p class="eyebrow" data-en="WORKSHOPS &amp; EVENTS" data-ar="WORKSHOPS &amp; EVENTS">WORKSHOPS &amp; EVENTS</p>
+      <h1>
+        <span data-en="Workshops" data-ar="الورشات">الورشات</span>
+        <span class="accent" data-en="&amp; Events" data-ar="والفعاليات">والفعاليات</span>
+      </h1>
+      <p data-en="Free workshops in many fields. Register your seat and follow your workshops from your dashboard." data-ar="ورشات مجانية في مجالات متعددة، سجلي مقعدك وتابعي ورشاتك من لوحتك.">ورشات مجانية في مجالات متعددة، سجلي مقعدك وتابعي ورشاتك من لوحتك.</p>
+    </div>
+  </section>
+
+  <section style="padding: 40px 6%; max-width: 1000px; margin: 0 auto;">
+
+    <div class="ws-header">
+      <span class="ws-pill" data-en="✦ Masaha Workshops" data-ar="✦ ورشات مساحة">✦ ورشات مساحة</span>
+      <h2 data-en="Discover a new world of learning and creativity" data-ar="اكتشفي عالماً جديداً من التعلم والإبداع">اكتشفي عالماً جديداً من التعلم والإبداع</h2>
+      <p data-en="Inspiring workshops in various fields, selected especially for you" data-ar="ورشات ملهمة في مجالات متنوعة، ضممت خصيصاً لكِ">ورشات ملهمة في مجالات متنوعة، ضممت خصيصاً لكِ</p>
+    </div>
+
+    <div id="filters">
+      <button class="topic selected" data-cat="all" data-en="All" data-ar="الكل">الكل</button>
+      <button class="topic" data-cat="التقنية" data-en="Technology" data-ar="التقنية">التقنية</button>
+      <button class="topic" data-cat="الإبداع" data-en="Creativity" data-ar="الإبداع">الإبداع</button>
+      <button class="topic" data-cat="ريادة الأعمال" data-en="Entrepreneurship" data-ar="ريادة الأعمال">ريادة الأعمال</button>
+      <button class="topic" data-cat="التواصل والقيادة" data-en="Communication &amp; Leadership" data-ar="التواصل والقيادة">التواصل والقيادة</button>
+      <button class="topic" data-cat="التطوير الشخصي" data-en="Personal Development" data-ar="التطوير الشخصي">التطوير الشخصي</button>
+    </div>
+
+    <div id="adminBox" class="admin-box" style="display: none; max-width: 600px; margin: 0 auto 40px;">
+      <h3>إضافة ورشة جديدة</h3>
+      <input id="wTitle" class="quiz-input" placeholder="عنوان الورشة" />
+      <textarea id="wDesc" class="quiz-input" rows="3" placeholder="وصف الورشة"></textarea>
+      <input id="wInstructor" class="quiz-input" placeholder="اسم المدربة" />
+      <input id="wDate" class="quiz-input" type="date" />
+      <input id="wTime" class="quiz-input" placeholder="الوقت (مثال: ٧:٠٠ م)" />
+      <input id="wDuration" class="quiz-input" placeholder="المدة (مثال: ساعتان)" />
+      <select id="wCategory" class="quiz-input">
+        <option value="التقنية">التقنية</option>
+        <option value="الإبداع">الإبداع</option>
+        <option value="ريادة الأعمال">ريادة الأعمال</option>
+        <option value="التواصل والقيادة">التواصل والقيادة</option>
+        <option value="التطوير الشخصي">التطوير الشخصي</option>
+      </select>
+      <select id="wFormat" class="quiz-input">
+        <option value="online">أونلاين</option>
+        <option value="inperson">حضوري</option>
+      </select>
+      <input id="wSeats" class="quiz-input" type="number" placeholder="عدد المقاعد" />
+      <input id="wVideo" class="quiz-input" placeholder="رابط فيديو الورشة من يوتيوب (اختياري)" />
+      <button id="addWorkshopBtn" class="btn btn-solid btn-sm" style="align-self: center;">إضافة الورشة</button>
+    </div>
+
+    <p id="status" class="quiz-hint" style="text-align: center;">جاري تحميل الورشات...</p>
+    <div id="workshopsGrid" class="ws-grid"></div>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+      <p>معاً.. نصنع أثراً أجمل</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن مساحة</a>
+      <a href="workshops.html">الورشات والفعاليات</a>
+      <a href="opportunities.html">الفرص</a>
+      <a href="paths.html">المسارات التعليمية</a>
+      <a href="discover.html">اكتشفي مساحتك</a>
+      <a href="members.html">مجتمع مساحة</a>
+      <a href="contact.html">تواصلي معنا</a>
+    </div>
+    <div class="footer-col">
+      <h4>تواصلي معنا</h4>
+      <div class="socials">
+        <a href="https://www.instagram.com/masaha.2/" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+      </div>
+    </div>
+    <div class="copyright">© 2025 مساحة. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, getDocs, query, orderBy, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3FEwAX1YjEjk0jMOl9qMzYrODhsl9euE",
+      authDomain: "masaha-90af5.firebaseapp.com",
+      projectId: "masaha-90af5",
+      appId: "1:613896033421:web:28e784f607b435d9337ec4"
+    };
+
+    const ADMIN_EMAIL = "rwhalzytwny@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+
+    let currentUser = null;
+    let myRegs = new Set();
+    let activeCat = "all";
+    let allWorkshops = [];
+
+    function toEmbed(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+    }
+
+    function renderCards() {
+      const grid = $("workshopsGrid");
+      grid.innerHTML = "";
+
+      const list = activeCat === "all"
+        ? allWorkshops
+        : allWorkshops.filter((w) => w.category === activeCat);
+
+      if (!list.length) {
+        $("status").textContent = "ما فيه ورشات في هذا القسم حالياً";
+        return;
+      }
+      $("status").textContent = "";
+
+      list.forEach((w) => {
+        const full = w.seats !== undefined && w.seats !== null && w.booked >= w.seats;
+        const left = w.seats ? Math.max(0, w.seats - (w.booked || 0)) : null;
+        const registered = myRegs.has(w.id);
+
+        const card = document.createElement("div");
+        card.className = "ws-card";
+
+        const icon = document.createElement("div");
+        icon.className = "ws-icon";
+        icon.textContent = w.category === "التقنية" ? "💻"
+          : w.category === "الإبداع" ? "🎨"
+          : w.category === "ريادة الأعمال" ? "📈"
+          : w.category === "التواصل والقيادة" ? "🎤"
+          : "🌸";
+        card.appendChild(icon);
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <span style="font-size: 13px; color: var(--muted);">${w.category || ""} · ${w.format === "online" ? "أونلاين" : "حضوري"}</span>
+          <h3>${w.title || ""}</h3>
+          <p>${w.description || ""}</p>
+          <span style="font-size: 14px;">المدربة: ${w.instructor || "-"}</span>
+          <span style="font-size: 14px;">التاريخ: ${w.date || "-"} ${w.time || ""}</span>
+          <span style="font-size: 14px;">المدة: ${w.duration || "-"}</span>
+          <span style="font-size: 14px; font-weight: 700; color: var(--plum);">${left === null ? "" : (full ? "اكتمل العدد" : "المقاعد المتبقية: " + left)}</span>
+        `;
+        card.appendChild(info);
+
+        const embed = toEmbed(w.videoUrl);
+        if (embed) {
+          const f = document.createElement("iframe");
+          f.src = embed;
+          f.width = "100%";
+          f.height = "180";
+          f.style.cssText = "border:0; border-radius:12px; margin-top:12px;";
+          f.allowFullscreen = true;
+          card.appendChild(f);
+        }
+
+        const btn = document.createElement("button");
+        btn.className = "btn btn-solid btn-sm";
+        btn.style.marginTop = "12px";
+
+        if (!currentUser) {
+          btn.textContent = "سجلي دخولك للتسجيل";
+          btn.onclick = () => (window.location.href = "login.html");
+        } else if (registered) {
+          btn.textContent = "إلغاء التسجيل";
+          btn.onclick = () => cancelReg(w);
+        } else if (full) {
+          btn.textContent = "اكتمل العدد";
+          btn.disabled = true;
+          btn.style.opacity = 0.5;
+        } else {
+          btn.textContent = "سجلي في الورشة";
+          btn.onclick = () => register(w);
+        }
+
+               card.appendChild(btn);
+
+        if (currentUser && currentUser.email === ADMIN_EMAIL) {
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn btn-outline btn-sm";
+          delBtn.style.marginTop = "8px";
+          delBtn.textContent = "حذف الورشة";
+          delBtn.addEventListener("click", async (e) => {
+            e.stopPropagation();
+            if (!confirm("متأكدة تبين تحذفين هذي الورشة؟")) return;
+            await deleteDoc(doc(db, "workshops", w.id));
+            await loadWorkshops();
+          });
+          card.appendChild(delBtn);
+        }
+
+               grid.appendChild(card);
+      });
+    }
+
+    async function loadWorkshops() {
+      $("status").textContent = "جاري تحميل الورشات...";
+      const snap = await getDocs(query(collection(db, "workshops"), orderBy("date")));
+      allWorkshops = [];
+      snap.forEach((d) => allWorkshops.push({ id: d.id, ...d.data() }));
+      if (!allWorkshops.length) {
+        $("status").textContent = "ما فيه ورشات منشورة بعد";
+      }
+      renderCards();
+    }
+
+    async function loadMyRegs() {
+      myRegs = new Set();
+      if (!currentUser) return;
+      const snap = await getDocs(collection(db, "workshop_registrations"));
+      snap.forEach((d) => {
+        const r = d.data();
+        if (r.uid === currentUser.uid) myRegs.add(r.workshopId);
+      });
+    }
+
+    async function register(w) {
+      const regId = currentUser.uid + "_" + w.id;
+      await setDoc(doc(db, "workshop_registrations", regId), {
+        uid: currentUser.uid,
+        workshopId: w.id,
+        workshopTitle: w.title,
+        registeredAt: new Date().toISOString()
+      });
+      await refresh();
+    }
+
+    async function cancelReg(w) {
+      if (!confirm("متأكدة تبين تلغين التسجيل؟")) return;
+      await deleteDoc(doc(db, "workshop_registrations", currentUser.uid + "_" + w.id));
+      await refresh();
+    }
+
+    async function refresh() {
+      await loadMyRegs();
+      renderCards();
+    }
+
+    document.querySelectorAll("#filters .topic").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeCat = b.dataset.cat;
+        document.querySelectorAll("#filters .topic").forEach((x) => x.classList.remove("selected"));
+        b.classList.add("selected");
+        renderCards();
+      });
+    });
+
+    $("filters").querySelector('[data-cat="all"]').classList.add("selected");
+
+    $("addWorkshopBtn").addEventListener("click", async () => {
+      const title = $("wTitle").value.trim();
+      if (!title) {
+        alert("اكتبي عنوان الورشة أولاً");
+        return;
+      }
+      const id = "w_" + Date.now();
+      await setDoc(doc(db, "workshops", id), {
+        title,
+        description: $("wDesc").value.trim(),
+        instructor: $("wInstructor").value.trim(),
+        date: $("wDate").value,
+        time: $("wTime").value.trim(),
+        duration: $("wDuration").value.trim(),
+        category: $("wCategory").value,
+        format: $("wFormat").value,
+        seats: Number($("wSeats").value) || null,
+        booked: 0,
+        videoUrl: $("wVideo").value.trim()
+      });
+      ["wTitle","wDesc","wInstructor","wDate","wTime","wDuration","wSeats","wVideo"].forEach((x) => ($(x).value = ""));
+      await loadWorkshops();
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      const btn = $("authBtn");
+      currentUser = user;
+      $("adminBox").style.display = (user && user.email === ADMIN_EMAIL) ? "block" : "none";
+
+      if (user) {
+        btn.textContent = "خروج";
+        btn.href = "#";
+        btn.onclick = async (e) => {
+          e.preventDefault();
+          await signOut(auth);
+          location.reload();
+        };
+      } else {
+        btn.textContent = "دخول / إنشاء حساب";
+        btn.href = "login.html";
+        btn.onclick = null;
+      }
+      await loadMyRegs();
+      await loadWorkshops();
+    });
+  </script>
+  <script src="lang.js"></script>
+</body>
+</html>

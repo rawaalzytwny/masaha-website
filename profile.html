@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملفي الشخصي | مساحة</title>
+  <link rel="stylesheet" href="style.css?v=20261123c" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+      <a href="about.html" data-en="About Us" data-ar="عن مساحة">عن مساحة</a>
+      <a href="workshops.html" data-en="Workshops" data-ar="الورشات والفعاليات">الورشات والفعاليات</a>
+      <a href="paths.html" data-en="Learning Paths" data-ar="المسارات التعليمية">المسارات التعليمية</a>
+      <a href="discover.html" data-en="Discover" data-ar="اكتشفي مساحتك">اكتشفي مساحتك</a>
+      <a href="opportunities.html" data-en="Opportunities" data-ar="الفرص">الفرص</a>
+      <a href="members.html" data-en="Community" data-ar="مجتمع مساحة">مجتمع مساحة</a>
+      <a href="learning.html" data-en="Learning Space" data-ar="مساحة التعلم">مساحة التعلم</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصلي معنا">تواصلي معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-btn" id="langBtn">EN</button>
+      <a href="profile.html" id="profileLink" class="btn btn-outline btn-sm" data-en="My profile" data-ar="ملفي">ملفي</a>
+      <a href="#" id="authBtn" class="btn btn-solid btn-sm" data-en="Log out" data-ar="خروج">خروج</a>
+    </div>
+  </header>
+
+  <section style="padding: 50px 6%; max-width: 760px; margin: 0 auto;">
+
+    <div class="quiz-box" id="publicBox">
+      <img id="profilePhoto" src="" alt="" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: #efe4df; display: none; margin: 0 auto 12px;" />
+      <h2 class="quiz-question" id="pName">...</h2>
+      <p class="quiz-hint" data-en="My public profile" data-ar="ملفي العام">ملفي العام</p>
+      <p><a id="publicLink" href="#" style="color: #6b2140; font-weight: 700;" data-en="View my public profile" data-ar="عرض ملفي العام">عرض ملفي العام</a></p>
+
+      <div style="text-align: center; margin: 16px 0;">
+        <input id="photoInput" type="file" accept="image/*" style="margin-top: 10px;" />
+      </div>
+
+      <h3 style="color: var(--plum); margin: 24px 0 12px;" data-en="My achievements" data-ar="إنجازاتي">إنجازاتي</h3>
+      <ul id="achievementsList" style="list-style: none; text-align: right; display: flex; flex-direction: column; gap: 10px;"></ul>
+
+      <div style="margin-top: 16px; display: flex; gap: 8px;">
+        <input id="newAchievement" class="quiz-input" placeholder="أضيفي إنجاز جديد" style="margin: 0; flex: 1;" />
+        <button id="addAchievementBtn" class="btn btn-solid btn-sm" data-en="Add" data-ar="إضافة">إضافة</button>
+      </div>
+    </div>
+
+    <div class="quiz-box" id="privateBox" style="margin-top: 30px;">
+      <h3 style="color: var(--plum); margin-bottom: 12px;" data-en="My private information" data-ar="بياناتي الخاصة">بياناتي الخاصة</h3>
+      <p id="pAge" class="quiz-hint"></p>
+      <p id="pEmail" class="quiz-hint"></p>
+      <p id="pPhone" class="quiz-hint"></p>
+    </div>
+
+    <div class="quiz-box" id="roadmapBox" style="margin-top: 30px;">
+      <h3 style="color: var(--plum); margin-bottom: 12px;" data-en="My roadmap" data-ar="خريطة تقدمي">خريطة تقدمي</h3>
+      <ol id="roadmapList" style="text-align: right; padding-right: 20px; line-height: 2;"></ol>
+      <p id="progressText" class="quiz-hint"></p>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="logo-ar">مساحة</span>
+      <span class="logo-en">MASAHA</span>
+      <p data-en="Together, we make a more beautiful impact." data-ar="معاً.. نصنع أثراً أجمل">معاً.. نصنع أثراً أجمل</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Quick Links" data-ar="روابط سريعة">روابط سريعة</h4>
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
+      <a href="about.html" data-en="About Us" data-ar="عن مساحة">عن مساحة</a>
+      <a href="workshops.html" data-en="Workshops" data-ar="الورشات والفعاليات">الورشات والفعاليات</a>
+      <a href="opportunities.html" data-en="Opportunities" data-ar="الفرص">الفرص</a>
+      <a href="paths.html" data-en="Learning Paths" data-ar="المسارات التعليمية">المسارات التعليمية</a>
+      <a href="discover.html" data-en="Discover" data-ar="اكتشفي مساحتك">اكتشفي مساحتك</a>
+      <a href="members.html" data-en="Community" data-ar="مجتمع مساحة">مجتمع مساحة</a>
+      <a href="learning.html" data-en="Learning Space" data-ar="مساحة التعلم">مساحة التعلم</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصلي معنا">تواصلي معنا</a>
+    </div>
+        <div class="footer-col">
+      <h4 data-en="Contact Us" data-ar="تواصلي معنا">تواصلي معنا</h4>
+      <div class="socials">
+        <a href="https://www.instagram.com/masaha.2/" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a href="https://wa.me/962776372035" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+      </div>
+      <p style="font-size: 13px; opacity: .85; margin-top: 10px;">@masaha.2</p>
+      <p style="font-size: 13px; opacity: .85;">٠٧٧٦٣٧٢٠٣٥</p>
+      <p style="font-size: 13px; opacity: .85; margin-top: 6px;" data-en="Founded by: Rawah Al-Zaitoni" data-ar="تأسست بواسطة: روعة الزيتوني">تأسست بواسطة: روعة الزيتوني</p>
+    </div>
+    <div class="copyright">© 2026 مساحة. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3FEwAX1YjEjk0jMOl9qMzYrODhsl9euE",
+      authDomain: "masaha-90af5.firebaseapp.com",
+      projectId: "masaha-90af5",
+      appId: "1:613896033421:web:28e784f607b435d9337ec4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+
+    let currentUser = null;
+
+    function renderAchievements(list) {
+      const ul = $("achievementsList");
+      ul.innerHTML = "";
+      (list || []).forEach((a) => {
+        const li = document.createElement("li");
+        li.textContent = "✦ " + a;
+        ul.appendChild(li);
+      });
+    }
+
+    function renderRoadmap(list) {
+      const ol = $("roadmapList");
+      ol.innerHTML = "";
+      (list || []).forEach((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        ol.appendChild(li);
+      });
+      const total = (list || []).length;
+      $("progressText").textContent =
+        total ? `أنجزتِ ${total} خطوة حتى الآن` : "ابدئي أول خطوة لكِ، وستظهر هنا";
+    }
+
+    async function loadProfile(uid) {
+      const pubSnap = await getDoc(doc(db, "profiles", uid));
+      const privSnap = await getDoc(doc(db, "private_profiles", uid));
+
+      const pub = pubSnap.exists() ? pubSnap.data() : {};
+      const priv = privSnap.exists() ? privSnap.data() : {};
+
+      $("pName").textContent = pub.name || currentUser.displayName || "";
+      $("publicLink").href = "member.html?id=" + uid;
+      renderAchievements(pub.achievements);
+
+      if (pub.photo) {
+        $("profilePhoto").src = pub.photo;
+        $("profilePhoto").style.display = "block";
+      }
+
+      $("pAge").textContent = "العمر: " + (priv.age ?? "-");
+      $("pEmail").textContent = "البريد: " + (priv.email ?? "-");
+      $("pPhone").textContent = "الهاتف: " + (priv.phone ?? "-");
+      renderRoadmap(priv.roadmap);
+    }
+
+    $("addAchievementBtn").addEventListener("click", async () => {
+      const input = $("newAchievement");
+      const text = input.value.trim();
+      if (!text || !currentUser) return;
+
+      await updateDoc(doc(db, "profiles", currentUser.uid), {
+        achievements: arrayUnion(text)
+      });
+      await updateDoc(doc(db, "private_profiles", currentUser.uid), {
+        roadmap: arrayUnion("✔ " + text)
+      });
+
+      input.value = "";
+      loadProfile(currentUser.uid);
+    });
+
+    function resizeImage(file, size = 200) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const min = Math.min(img.width, img.height);
+            const sx = (img.width - min) / 2;
+            const sy = (img.height - min) / 2;
+            ctx.drawImage(img, sx, sy, min, min, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    $("photoInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file || !currentUser) return;
+      const dataUrl = await resizeImage(file);
+      await updateDoc(doc(db, "profiles", currentUser.uid), { photo: dataUrl });
+      loadProfile(currentUser.uid);
+    });
+
+    $("authBtn").addEventListener("click", async (e) => {
+      e.preventDefault();
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      currentUser = user;
+      loadProfile(user.uid);
+    });
+  </script>
+  <script src="lang.js"></script>
+</body>
+</html>

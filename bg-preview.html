@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة الخلفيات — مساحة</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f1f1f1;
+    color: #3d2a33;
+    padding: 32px 5%;
+  }
+  h1 { font-size: 24px; color: #5e1f3a; margin-bottom: 6px; }
+  .hint { font-size: 14px; color: #7a6670; margin-bottom: 26px; line-height: 1.8; }
+  .grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(94,31,58,.12);
+  }
+  .demo {
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+  .demo h2 { font-size: 27px; color: #5e1f3a; line-height: 1.45; font-weight: 700; }
+  .demo small { display: block; margin-top: 10px; color: #7a6670; font-size: 13px; }
+  .cap { padding: 14px 18px; font-size: 14px; line-height: 1.6; }
+  .cap b { color: #5e1f3a; }
+  .cap span { display: block; margin-top: 4px; font-size: 12.5px; color: #8c6b78; }
+
+  /* 0 — الحالية */
+  .bg0 {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 300'%3E%3Cpath d='M0-14Q2-2 14 0Q2 2 0 14Q-2 2-14 0Q-2-2 0-14Z' transform='translate(60 40)' fill='%23c99aa8'/%3E%3Cpath d='M0-14Q2-2 14 0Q2 2 0 14Q-2 2-14 0Q-2-2 0-14Z' transform='translate(210 150) scale(0.6)' fill='%23c99aa8'/%3E%3Cpath d='M0-14Q2-2 14 0Q2 2 0 14Q-2 2-14 0Q-2-2 0-14Z' transform='translate(320 60) scale(0.45)' fill='%23c99aa8'/%3E%3Ccircle cx='260' cy='230' r='2' fill='%23c99aa8'/%3E%3C/svg%3E") 0 0 / 360px 300px repeat,
+      #ede3d5;
+  }
+
+  /* 1 — كريمي ناعم */
+  .bg1 {
+    background:
+      radial-gradient(ellipse 600px 400px at 85% -10%, rgba(201,154,168,.30), transparent 60%),
+      radial-gradient(ellipse 600px 400px at -10% 110%, rgba(94,31,58,.10), transparent 60%),
+      linear-gradient(160deg, #fdf9f6 0%, #f7eee8 45%, #f2e6df 100%);
+  }
+
+  /* 2 — ورد مائي */
+  .bg2 {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(201,154,168,.45) 0%, transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(94,31,58,.14) 0%, transparent 34%),
+      radial-gradient(circle at 78% 88%, rgba(201,154,168,.35) 0%, transparent 40%),
+      radial-gradient(circle at 20% 85%, rgba(239,228,223,.90) 0%, transparent 45%),
+      #fbf5f2;
+  }
+
+  /* 3 — نجوم ناعمة */
+  .bg3 {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 360'%3E%3Cg fill='%23c99aa8' fill-opacity='0.30'%3E%3Cpath d='M0-14Q2-2 14 0Q2 2 0 14Q-2 2-14 0Q-2-2 0-14Z' transform='translate(70 50)'/%3E%3Cpath d='M0-14Q2-2 14 0Q2 2 0 14Q-2 2-14 0Q-2-2 0-14Z' transform='translate(250 170) scale(0.6)'/%3E%3Cpath d='M0-14Q2-2 14 0Q2 2 0 14Q-2 2-14 0Q-2-2 0-14Z' transform='translate(370 70) scale(0.45)'/%3E%3Ccircle cx='300' cy='280' r='2.5'/%3E%3Ccircle cx='150' cy='300' r='1.8'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 420px 360px repeat,
+      linear-gradient(160deg, #fdf8f5, #f6ece6);
+  }
+
+  /* 4 — بيج كلاسيك */
+  .bg4 {
+    background:
+      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(201,154,168,.22), transparent 60%),
+      #efe4df;
+  }
+
+  /* 5 — داكن فخم */
+  .bg5 {
+    background:
+      radial-gradient(700px 500px at 82% -10%, rgba(201,154,168,.20), transparent 60%),
+      radial-gradient(600px 400px at -10% 110%, rgba(201,154,168,.10), transparent 60%),
+      #24141c;
+  }
+  .bg5 h2 { color: #faf4f1; }
+  .bg5 small { color: #d9c3cd; }
+</style>
+</head>
+<body>
+  <h1>اختاري خلفية مساحة</h1>
+  <p class="hint">
+    صفحة معاينة بس — مش جزء من الموقع. قوليلي رقم الخلفية اللي عجبتك وأنا أطبّقها في <code>style.css</code>.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="demo bg0">
+        <h2>مساحتك لتكتشفي،<br>تتعلمي، وتبدعي.</h2>
+        <small>منصة ومجتمع نسائي يفتح لك أبواب التعلم</small>
+      </div>
+      <div class="cap">
+        <b>0 — الحالية</b>
+        <span>نقشة نجوم على بيج. حلوة بس النقشة بتتكرر وبتلفت النظر عن النص.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="demo bg1">
+        <h2>مساحتك لتكتشفي،<br>تتعلمي، وتبدعي.</h2>
+        <small>منصة ومجتمع نسائي يفتح لك أبواب التعلم</small>
+      </div>
+      <div class="cap">
+        <b>1 — كريمي ناعم (مقترح)</b>
+        <span>تدرّج كريمي هادي مع لمسة وردي. أهدى وأفخم وبيخلي الكلام أوضح.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="demo bg2">
+        <h2>مساحتك لتكتشفي،<br>تتعلمي، وتبدعي.</h2>
+        <small>منصة ومجتمع نسائي يفتح لك أبواب التعلم</small>
+      </div>
+      <div class="cap">
+        <b>2 — ورد مائي</b>
+        <span>بقع لون ناعمة زي الألوان المائية. دافئ وبناتي وحيوي.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="demo bg3">
+        <h2>مساحتك لتكتشفي،<br>تتعلمي، وتبدعي.</h2>
+        <small>منصة ومجتمع نسائي يفتح لك أبواب التعلم</small>
+      </div>
+      <div class="cap">
+        <b>3 — نجوم ناعمة</b>
+        <span>نفس نقشتك الحالية بس أكبر وأخف. هوية الموقع محفوظة من غير زحمة.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="demo bg4">
+        <h2>مساحتك لتكتشفي،<br>تتعلمي، وتبدعي.</h2>
+        <small>منصة ومجتمع نسائي يفتح لك أبواب التعلم</small>
+      </div>
+      <div class="cap">
+        <b>4 — بيج كلاسيك</b>
+        <span>بسيط جدًا ولون واحد + توهج خفيف. أسرع وأخف على العين.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="demo bg5">
+        <h2>مساحتك لتكتشفي،<br>تتعلمي، وتبدعي.</h2>
+        <small>منصة ومجتمع نسائي يفتح لك أبواب التعلم</small>
+      </div>
+      <div class="cap">
+        <b>5 — داكن فخم</b>
+        <span>خلفية برقوقي غامق. جرأة وأناقة، بس محتاجة تعديل ألوان النص والأزرار.</span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
